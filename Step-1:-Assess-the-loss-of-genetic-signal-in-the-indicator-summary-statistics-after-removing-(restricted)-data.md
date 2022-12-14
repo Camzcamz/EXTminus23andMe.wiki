@@ -6,3 +6,19 @@ To assess the loss of signal in the summary statistics of the indicators for whi
 * The genetic signal (mean χ2, LDSC intercept, and attenuation ratio) 
 * The SNP heritability
 * The genetic correlations between indicators
+
+2.1. Munge your summary statistics using terminal
+
+First, make sure that [`ldsc`](https://github.com/bulik/ldsc) and that the w_hm3.snplist is downloaded.
+
+Activate the conda environment with LDSC’s dependencies
+
+```
+conda activate ldsc
+```
+
+Munge statistics after replacing your `path_to_ldsc`, `path_to_sumstats`, `path_to_munged_output`, and `path_to_hm3` 
+
+```
+path_to_ldsc/ldsc/munge_sumstats.py   --sumstats path_to_sumstats/ADHD_sumstats.txt   --out path_to_munged_output/ADHD_sumstats.sumstats.gz   --chunksize 500000   --merge-alleles path_to_hm3/w_hm3.snplist
+```
