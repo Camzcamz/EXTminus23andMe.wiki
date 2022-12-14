@@ -1,0 +1,78 @@
+To examine the change in genetic architecture across indicators with and without restricted data,
+
+1. Apply the factor model structure of the original paper to the summary statistics of the indicators without restricted data. The following code was adapted from Richard Karlsson Linner ([`Linner et al., 2021`](https://www.nature.com/articles/s41593-021-00908-3))
+
+1.1. Run LDSC on the summary statistics of the indicators without restricted data
+
+```
+# set paths to reference data
+hm3 = "data/w_hm3.snplist.bz2"
+ld = "data/eur_w_ld_chr/"
+wld = "data/eur_w_ld_chr/"
+ref = "data/reference.1000G.maf.0.005.txt"
+
+# set SNP filters for analysis
+info.filter = 0.90
+maf.filter = 0.01
+
+# note: the following vectors will refer to the input variables in the same order.
+# note: the following code assumes that sample size is reported in the sumstats.
+# identify the summary statistics to be used as input for Genomic SEM analyses.
+files = c("data/CLEANED.A_ADHD_PGC_2017_no_OR.tbl",
+          "data/CLEANED.UKB_A_AGE_FIRST_SEX.gz",
+          "data/EXTERNALIZING_MA_Problematic_drinking_2019_08_29.tbl.gz",
+          "data/EXTERNALIZING_MA_EVER_CANNABIS_STRINGER+UKB_2022_03_03.tbl.gz",
+          "data/EXTERNALIZING_MA_SMOKE_EVER.GSCAN+UKB.2022_03_03.tbl.gz",
+          "data/CLEANED.UKB_G_NUM_SEX_PARTNERS.gz",
+          "data/EXTERNALIZING_MA_General_Risk_Tolerance_2019_10_03.tbl.gz")
+
+# set names for input traits
+trait.names = c("ADHD",
+                "AGE_FIRST_SEX_REV_CODED",
+                "ALCOHOL_PROB",
+                "EVER_CANNABIS",
+                "EVER_SMOKER",
+                "NUM_SEX_PARTNER",
+                "RISK_TOL")
+
+# set names of munged traits
+traits = c("ADHD.sumstats.gz",
+           "AGE_FIRST_SEX_REV_CODED.sumstats.gz",
+           "ALCOHOL_PROB.sumstats.gz",
+           "EVER_CANNABIS.sumstats.gz",
+           "EVER_SMOKER.sumstats.gz",
+           "NUM_SEX_PARTNER.sumstats.gz",
+           "RISK_TOL.sumstats.gz")
+
+# set sample size for input traits.
+sample.prev = c(.36, NA, NA, .265, .499, NA, .26)
+population.prev = c(.05, NA, NA, .22, .46, NA, .26)
+
+# set flags for multivariate GWAS.
+se.logit = c(T, F, F, F, F, F, F)
+OLS = c(T, T, T, F, F, T, F)
+linprob = c(F, F, F, T, T, F, T)
+
+# munge the summary statistics files##
+munge(files = files,
+      hm3 = hm3,
+      trait.names = trait.names,
+      info.filter = info.filter,
+      maf.filter = maf.filter)
+
+# run LDSC
+LDSCoutput <- ldsc(traits = traits,
+                   sample.prev = sample.prev,
+                   population.prev = population.prev,
+                   ld = ld,
+                   wld = wld,
+                   trait.names = trait.names)
+
+# Save a single object to a file
+saveRDS(LDSCoutput,file="data/LDSCoutput.rds")
+
+```
+
+1.2. Run the common factors model 
+
+2. Examine changes in model fit and parameters compared to the original model
