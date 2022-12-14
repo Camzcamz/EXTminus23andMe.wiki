@@ -1,6 +1,6 @@
 To examine the change in genetic architecture across indicators with and without restricted data,
 
-1. Apply the factor model structure of the original paper to the summary statistics of the indicators without restricted data. The following code was adapted from Richard Karlsson Linner ([`Linner et al., 2021`](https://www.nature.com/articles/s41593-021-00908-3))
+1. Apply the factor model structure of the original paper to the summary statistics of the indicators without restricted data. The following code was adapted from Richard Karlsson Linnér ([`Linnér et al., 2021`](https://www.nature.com/articles/s41593-021-00908-3))
 
 1.1. Run LDSC on the summary statistics of the indicators without restricted data
 
