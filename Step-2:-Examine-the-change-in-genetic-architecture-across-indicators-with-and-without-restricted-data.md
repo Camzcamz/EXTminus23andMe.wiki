@@ -4,7 +4,7 @@ The following code was adapted by [Camille Michèle Williams](https://github.com
 
 ### 1.1. Run the factor model on the summary statistics of the indicators without restricted data
 
-Make sure you downloaded the LDSC scores calculated in European ancestries individuals  (`eur_w_ld_chr`) in your `data` folder from the 1000 Genomes Project in the terminal. 
+Make sure you downloaded the LDSC scores calculated in European ancestries individuals from the 1000 Genomes Project (`eur_w_ld_chr`) in your `data` folder using the terminal. 
 
 ```
 wget https://data.broadinstitute.org/alkesgroup/LDSCORE/eur_w_ld_chr.tar.bz2
