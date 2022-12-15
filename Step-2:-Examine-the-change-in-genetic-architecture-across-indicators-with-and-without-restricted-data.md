@@ -18,6 +18,9 @@ The `w_hm3.snplist.bz2` and `reference.1000G.maf.0.005.txt` files are available 
 Once you have the LD scores, the HapMap3 reference file, and the 1000Genomes-based allele frequency reference files you can run the following script in R. For details on genomic SEM please see this [page](https://github.com/GenomicSEM/GenomicSEM/wiki/3.-Models-without-Individual-SNP-effects).  
 
 ```
+library(data.table)
+library(GenomicSEM)
+
 # set paths to reference data
 hm3 = "data/w_hm3.snplist.bz2"
 ld = "data/eur_w_ld_chr/"
