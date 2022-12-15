@@ -10,7 +10,7 @@ If you are interested in binary traits, make sure you are correctly calculating 
 
 ### 2.1. Munge each of your summary statistics using terminal
 
-First, make sure that you have [`ldsc`](https://github.com/bulik/ldsc) and the [`w_hm3.snplist`](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v/folder/48313001768) downlaoded is in your `data` folder.
+First, make sure that you have [`ldsc`](https://github.com/bulik/ldsc) downloaded and the [`w_hm3.snplist`](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v/folder/48313001768) is downloaded in your `data` folder.
 
 Activate the conda environment with LDSC’s dependencies
 
