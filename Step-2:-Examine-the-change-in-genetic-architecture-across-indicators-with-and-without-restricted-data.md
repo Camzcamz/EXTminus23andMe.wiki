@@ -1,5 +1,3 @@
-# To examine the change in genetic architecture across indicators with and without restricted data:
-
 ## 1. Apply the original paper's factor model structure to the indicators' summary statistics without restricted data. 
 
 The following code was adapted by Camille Michèle Williams from Richard Karlsson Linnér ([`Linnér et al., 2021`](https://www.nature.com/articles/s41593-021-00908-3))
