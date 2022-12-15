@@ -2,7 +2,7 @@
 
 ## 1. Apply the original paper's factor model structure to the indicators' summary statistics without restricted data. 
 
-The following code was adapted from Richard Karlsson Linnér ([`Linnér et al., 2021`](https://www.nature.com/articles/s41593-021-00908-3))
+The following code was adapted by Camille Michèle Williams from Richard Karlsson Linnér ([`Linnér et al., 2021`](https://www.nature.com/articles/s41593-021-00908-3))
 
 ### 1.1. Run LDSC on the summary statistics of the indicators without restricted data
 
@@ -89,6 +89,9 @@ saveRDS(LDSCoutput,file="data/LDSCoutput.rds")
 
 ```
 
-1.2. Run the common factors model 
+### 1.2. Estimate SNP Effects
 
-2. Examine changes in model fit and parameters compared to the original model
+## 2. Examine changes in model fit and parameters compared to the original model
+
+The following code was written by Camille Michèle Williams. 
+
