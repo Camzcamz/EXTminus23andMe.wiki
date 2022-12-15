@@ -1,0 +1,1 @@
+we estimated the SNP effects of the latent factor, examined the genetic correlation between the latent factor of the original model and the latent factor of the model without restricted data using bivariate LDSC regression (Builk et al., 2015), and estimated the decrease in genetic signal and power following restricted data removal. 
