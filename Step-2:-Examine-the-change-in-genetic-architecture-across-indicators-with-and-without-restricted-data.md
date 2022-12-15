@@ -6,12 +6,7 @@ The following code was adapted by [Camille Michèle Williams](https://github.com
 
 You'll need the LDSC scores calculated in European ancestries individuals from the 1000 Genomes Project (`eur_w_ld_chr`), the HapMap3 reference file, and the 1000Genomes-based allele frequency reference files you can run the following script in R. 
 
-You can add the (`eur_w_ld_chr`) folder in your `data` folder with the following code using the terminal. You can download the `w_hm3.snplist.bz2` and `reference.1000G.maf.0.005.txt` files from [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). 
-
-```
-wget https://data.broadinstitute.org/alkesgroup/LDSCORE/eur_w_ld_chr.tar.bz2
-tar -xvf eur_w_ld_chr.tar.bz2
-```
+You can download the `eur_w_ld_chr` folder, the `w_hm3.snplist.bz2` file, and the `reference.1000G.maf.0.005.txt` file from [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). 
 
 Once you have the LD scores, the HapMap3 reference file, and the 1000Genomes-based allele frequency reference files you can run the following script in R. For details on Genomic SEM please see this [page](https://github.com/GenomicSEM/GenomicSEM/wiki/3.-Models-without-Individual-SNP-effects).  
 
