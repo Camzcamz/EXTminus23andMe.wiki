@@ -2,7 +2,7 @@
 
 The following code was adapted by Camille Michèle Williams from Richard Karlsson Linnér ([`Linnér et al., 2021`](https://www.nature.com/articles/s41593-021-00908-3))
 
-### 1.1. Run LDSC on the summary statistics of the indicators without restricted data
+### 1.1. Run the factor model on the summary statistics of the indicators without restricted data
 
 Make sure you downloaded the LDSC scores calculated in European ancestries individuals  (`eur_w_ld_chr`) in your `data` folder from the 1000 Genomes Project in the terminal. 
 
