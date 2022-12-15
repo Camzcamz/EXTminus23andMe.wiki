@@ -1,8 +1,21 @@
-To examine the change in genetic architecture across indicators with and without restricted data,
+# To examine the change in genetic architecture across indicators with and without restricted data:
 
-1. Apply the factor model structure of the original paper to the summary statistics of the indicators without restricted data. The following code was adapted from Richard Karlsson Linnér ([`Linnér et al., 2021`](https://www.nature.com/articles/s41593-021-00908-3))
+## 1. Apply the original paper's factor model structure to the indicators' summary statistics without restricted data. 
 
-1.1. Run LDSC on the summary statistics of the indicators without restricted data
+The following code was adapted from Richard Karlsson Linnér ([`Linnér et al., 2021`](https://www.nature.com/articles/s41593-021-00908-3))
+
+### 1.1. Run LDSC on the summary statistics of the indicators without restricted data
+
+Make sure you downloaded the LDSC scores calculated in European ancestries individuals  (`eur_w_ld_chr`) in your `data` folder from the 1000 Genomes Project in the terminal. 
+
+```
+wget https://data.broadinstitute.org/alkesgroup/LDSCORE/eur_w_ld_chr.tar.bz2
+tar -xvf eur_w_ld_chr.tar.bz2
+```
+The `w_hm3.snplist.bz2` and `reference.1000G.maf.0.005.txt` files are available [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). Make sure they are also in your `data` folder. 
+
+
+Once you have the LD scores, the HapMap3 reference file, and the 1000Genomes based allele frequency reference files you can run the following in R: 
 
 ```
 # set paths to reference data
