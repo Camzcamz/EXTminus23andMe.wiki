@@ -1,1 +1,164 @@
-we estimated the SNP effects of the latent factor, examined the genetic correlation between the latent factor of the original model and the latent factor of the model without restricted data using bivariate LDSC regression (Builk et al., 2015), and estimated the decrease in genetic signal and power following restricted data removal. 
+## 1. Calculate the SNP effects associated with the latent factor
+
+The code in this section is made for R. Please make sure you have the latest versions of the packages installed. We assume that you already calculated the multivariable LDSC. For a more detailed overview of estimating SNP effects please visit this [page](https://github.com/GenomicSEM/GenomicSEM/wiki/5.-User-Specified-Models-with-SNP-Effects). 
+
+```
+library(GenomicSEM)
+library(data.table)
+library(dplyr)
+```
+
+### 1.1. Prepare the summary statistics
+
+```
+# provide the path to the summary statistics
+files = c("data/CLEANED.A_ADHD_PGC_2017_no_OR.tbl",
+          "data/CLEANED.UKB_A_AGE_FIRST_SEX.gz",
+          "data/EXTERNALIZING_MA_Problematic_drinking_2019_08_29.tbl.gz",
+          "data/EXTERNALIZING_MA_EVER_CANNABIS_STRINGER+UKB_2022_03_03.tbl.gz",
+          "data/EXTERNALIZING_MA_SMOKE_EVER.GSCAN+UKB.2022_03_03.tbl.gz",
+          "data/CLEANED.UKB_G_NUM_SEX_PARTNERS.gz",
+          "data/EXTERNALIZING_MA_General_Risk_Tolerance_2019_10_03.tbl.gz")
+
+# set names for input traits.
+trait.names = c("ADHD",
+                "AGE_FIRST_SEX_REV_CODED",
+                "ALCOHOL_PROB",
+                "EVER_CANNABIS",
+                "EVER_SMOKER",
+                "NUM_SEX_PARTNER",
+                "RISK_TOL")
+
+# set sample size for input traits.
+sample.prev = c(.36, NA, NA, .265, .499, NA, .26)
+population.prev = c(.05, NA, NA, .22, .46, NA, .26)
+
+# set the maf and filter info
+info.filter = 0.90
+maf.filter = 0.01
+
+# munge the summary statistics files##
+munge(files = files,
+      hm3 = hm3,
+      trait.names = trait.names,
+      info.filter = info.filter,
+      maf.filter = maf.filter)
+```
+
+### 1.2. Create the summary statistics file  
+
+```
+# set flags for multivariate GWAS.
+se.logit = c(T, F, F, F, F, F, F)
+OLS = c(T, T, T, F, F, T, F)
+linprob = c(F, F, F, T, T, F, T)
+
+#set the reference files
+ref = "data/reference.1000G.maf.0.005.txt"
+hm3 = "data/w_hm3.snplist.bz2"
+
+e_sumstats <- sumstats(files = files,
+                       ref = ref,
+                       trait.names = trait.names,
+                       se.logit = se.logit,
+                       OLS = OLS,
+                       linprob = linprob,
+                       info.filter = info.filter,
+                       maf.filter = maf.filter,
+                       keep.indel = FALSE,
+                       parallel = FALSE,
+                       cores = NULL)
+
+saveRDS(e_sumstats, file="data/e_sumstats.rds")
+```
+
+### 1.3. Run genomic SEM
+
+```
+LDSCoutput <- readRDS("data/LDSCoutput_1.rds")
+e_sumstats <- readRDS("data/e_sumstats.rds")
+
+chunk <- 100000 # Number of SNPs in a chunk
+n <- nrow(e_sumstats)
+r  <- rep(1:ceiling(n/chunk),each=chunk)[1:n]
+d <- split(e_sumstats,r) # Split data into chunks of 100,000
+
+# There are 62 chunks of 100,000 SNPs. 
+# Depending on your server's ability you may want to run small sets of chunks at a time and combine each rds file.
+
+for (i in 1:length(d)) {
+d1 <- d[i]
+d1 <- as.data.frame(d1)
+colnames(d1) <- sub('beta.', 'beta_', colnames(d1))
+colnames(d1) <- sub('se.', 'se_', colnames(d1))
+colnames(d1) <- sub('.*\\.', '', colnames(d1))
+colnames(d1) <- sub('_', '.', colnames(d1))
+
+#Specify the EXT GWAS model
+extgwasmodel <- 'EXTERNALIZING =~ 1*NUM_SEX_PARTNER+ ADHD+ AGE_FIRST_SEX_REV_CODED+ ALCOHOL_PROB+ EVER_CANNABIS+ EVER_SMOKER+ RISK_TOL
+                 ALCOHOL_PROB~~ EVER_SMOKER
+                 EVER_CANNABIS~~ AGE_FIRST_SEX_REV_CODED
+                 EXTERNALIZING ~ SNP'
+
+# run the multivariate GWAS
+extgwas <- userGWAS(covstruc = LDSCoutput,
+                    SNPs = d1,
+                    estimation = "DWLS",
+                    model = extgwasmodel,
+                    sub=c("EXTERNALIZING~SNP"),
+                    GC = "standard")
+
+file1 <- paste("data/Ext1.0_wo_23andme/LDSCoutput_SNPs_Prev_d", i, ".rds", sep = "")
+saveRDS(extgwas, file= file1)
+}
+
+```
+
+### 1.4. Merge the genomic SEM output
+
+```
+files <- list.files(path = "data/Ext1.0_wo_23andme", full.names = TRUE)
+rds_combo <- as.data.frame(readRDS(files[1]))
+
+for (i in 2:length(files)) {
+  b <- as.data.frame(readRDS(files[i]))
+  rds_combo <- rbind(rds_combo, b)
+}
+
+#remove label column which is empty
+rds_combo1 <- as.data.frame(rds_combo)
+rds_combo1 <- dplyr::select(rds_combo1, -label)
+```
+
+### 1.5. Prepare the genomic SEM output for sharing
+
+```
+## a. Calculate N hat Neff 
+rds_combo1$N_Inflated<- (rds_combo1$Z_Estimate/rds_combo1$est)^2 / (2*rds_combo1$MAF*(1-rds_combo1$MAF))
+rds_combo11 <- subset(rds_combo1, rds_combo1$MAF <= 0.4 & rds_combo1$MAF >= 0.1)
+Neff <- mean(rds_combo11$N_Inflated)
+rds_combo1$N <- Neff
+setnames(rds_combo1, old = c("Pval_Estimate", "BP", "est", "Z_Estimate" ), new = c("PVAL","POS", "BETA.A1", "Z" ))
+
+## b. Add A1 Allele Frequency
+Ref_df <- fread("data/MAPFILE.1000G+UK10K.CEU+TSI+GBR.chr1_22_X.txt")
+setnames(Ref_df, old = c("Chr", "Pos", "ID", "ChrPosID"), new = c("CHR","POS", "SNP", "CHR:POS"))
+Ref_df_1 <- select(Ref_df, c(CHR, POS, SNP, ALT, "CHR:POS", "AF_ALT_1000G+UK10K")) # Select A1 and A1 FREQ
+Ref_df_2 <- left_join(rds_combo1, Ref_df_1)
+setnames(Ref_df_2, old = c("AF_ALT_1000G+UK10K"), new = c("FREQ.A1"))
+Ref_df_2 <- select(Ref_df_2, -ALT)
+Ref_df_2$FREQ.A1 <- (1-Ref_df_2$FREQ.A1)
+Ref_df_3 <- select(Ref_df_2, -MAF)
+
+## c. Select variables of interest 
+A1<- select(Ref_df_3, c("SNP", "CHR", "POS", "CHR:POS", "A1", "A2", "FREQ.A1", "BETA.A1", "SE","Z","PVAL","N" ))
+fwrite(A1,"data/GSEM.GWAS.EXTERNALIZING.excl23andMe.csv")
+```
+
+2. Examine the genetic correlation between the latent factor of the original model and the latent factor of the model without restricted data using bivariate LDSC regression (Builk et al., 2015)
+
+
+3. Estimated the decrease in genetic signal 
+
+
+4. Estimate the change in power following restricted data removal. 
