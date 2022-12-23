@@ -96,9 +96,24 @@ saveRDS(LDSCoutput,file="data/LDSCoutput_1.rds")
 ### 3. Run Genomic SEM without estimating SNP effects
 
 ```
+LDSCoutput <- readRDS("data/LDSCoutput_1.rds")
+
+extgwasmodel <- 'EXTERNALIZING =~ NA*ADHD+ AGE_FIRST_SEX_REV_CODED+ ALCOHOL_PROB+ EVER_CANNABIS+ EVER_SMOKER+ NUM_SEX_PARTNER+ RISK_TOL
+                 EXTERNALIZING ~~ 1*EXTERNALIZING
+                 ALCOHOL_PROB~~ EVER_SMOKER
+                 EVER_CANNABIS~~ AGE_FIRST_SEX_REV_CODED'
+
+CommonFactor_gsem <- usermodel(covstruc = LDSCoutput, estimation = "DWLS", model = extgwasmodel,
+                                                       CFIcalc = TRUE, imp_cov = FALSE)
+
+#print the results and model fit, respectively
+CommonFactor_gsem$results
+CommonFactor_gsem$modelfit
+
+fwrite(as.data.frame(CommonFactor_gsem$results), "data/LDSCoutput_1_results.csv")
 ```
 
 ## 2. Examine changes in model fit and parameters compared to the original model
 
-The following code was written by [Camille Michèle Williams](https://github.com/Camzcamz). 
+For this step, you should compare the model fit and the results from your `LDSCoutput_1_results.csv` output to the model fit and the results of the output of the model with restricted data. 
 
