@@ -1,6 +1,12 @@
 ## 1. Calculate the SNP effects associated with the latent factor
 
-The code in this section is made for R. Please make sure you have the latest versions of the packages installed. We assume that you already calculated the multivariable LDSC. For a more detailed overview of estimating SNP effects please visit this [page](https://github.com/GenomicSEM/GenomicSEM/wiki/5.-User-Specified-Models-with-SNP-Effects). 
+The code in this section is made for R. Please make sure you have the latest versions of the packages installed. We assume that you already calculated the multivariable LDSC in Step 2. 
+
+You'll need the HapMap3 reference file (`w_hm3.snplist.bz2`), and the 1000Genomes-based allele frequency reference files (`reference.1000G.maf.0.005.txt`) to run the following script in R. 
+
+You can download the `w_hm3.snplist.bz2` file and the `reference.1000G.maf.0.005.txt` file from [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). 
+
+For a more detailed overview of estimating SNP effects please visit this [page](https://github.com/GenomicSEM/GenomicSEM/wiki/5.-User-Specified-Models-with-SNP-Effects). 
 
 ```
 library(GenomicSEM)
@@ -33,9 +39,10 @@ trait.names = c("ADHD",
 sample.prev = c(.36, NA, NA, .265, .499, NA, .26)
 population.prev = c(.05, NA, NA, .22, .46, NA, .26)
 
-# set the maf and filter info
+# set the reference data
 info.filter = 0.90
 maf.filter = 0.01
+hm3 = "data/w_hm3.snplist.bz2"
 
 # munge the summary statistics files
 munge(files = files,
@@ -53,9 +60,8 @@ se.logit = c(T, F, F, F, F, F, F)
 OLS = c(T, T, T, F, F, T, F)
 linprob = c(F, F, F, T, T, F, T)
 
-#set the reference files
+#set the reference file
 ref = "data/reference.1000G.maf.0.005.txt"
-hm3 = "data/w_hm3.snplist.bz2"
 
 e_sumstats <- sumstats(files = files,
                        ref = ref,
