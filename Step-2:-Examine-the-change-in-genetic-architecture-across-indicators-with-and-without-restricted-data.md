@@ -8,24 +8,17 @@ You'll need the LDSC scores calculated in European ancestries individuals from t
 
 You can download the `eur_w_ld_chr` folder, the `w_hm3.snplist.bz2` file, and the `reference.1000G.maf.0.005.txt` file from [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). 
 
-Once you have these files you can run the following script in R. For details on Genomic SEM please see this [page](https://github.com/GenomicSEM/GenomicSEM/wiki/3.-Models-without-Individual-SNP-effects).  
+Once you have these files and you made sure that you have the latest versions of the following packages, you can run the following script in R. 
+
+For details on Genomic SEM please see this [page](https://github.com/GenomicSEM/GenomicSEM/wiki/3.-Models-without-Individual-SNP-effects).  
 
 ```
 library(data.table)
 library(GenomicSEM)
+```
 
-# set paths to reference data
-hm3 = "data/w_hm3.snplist.bz2"
-ld = "data/eur_w_ld_chr/"
-wld = "data/eur_w_ld_chr/"
-ref = "data/reference.1000G.maf.0.005.txt"
-
-# set SNP filters for analysis
-info.filter = 0.90
-maf.filter = 0.01
-
-# note: the following vectors will refer to the input variables in the same order.
-# note: the following code assumes that sample size is reported in the sumstats.
+### 1. Run the multivariable LDSC
+```
 # identify the summary statistics to be used as input for Genomic SEM analyses.
 files = c("data/CLEANED.A_ADHD_PGC_2017_no_OR.tbl",
           "data/CLEANED.UKB_A_AGE_FIRST_SEX.gz",
@@ -57,13 +50,9 @@ traits = c("ADHD.sumstats.gz",
 sample.prev = c(.36, NA, NA, .265, .499, NA, .26)
 population.prev = c(.05, NA, NA, .22, .46, NA, .26)
 
-
-# munge the summary statistics files##
-munge(files = files,
-      hm3 = hm3,
-      trait.names = trait.names,
-      info.filter = info.filter,
-      maf.filter = maf.filter)
+# set paths to reference data
+ld = "data/eur_w_ld_chr/"
+wld = "data/eur_w_ld_chr/"
 
 # run LDSC
 LDSCoutput <- ldsc(traits = traits,
@@ -74,7 +63,13 @@ LDSCoutput <- ldsc(traits = traits,
                    trait.names = trait.names)
 
 # Save a single object to a file
-saveRDS(LDSCoutput,file="data/LDSCoutput.rds")
+saveRDS(LDSCoutput,file="data/LDSCoutput_1.rds")
+
+```
+
+### 3. Run Genomic SEM without estimating SNP effects
+
+```
 ```
 
 ## 2. Examine changes in model fit and parameters compared to the original model
