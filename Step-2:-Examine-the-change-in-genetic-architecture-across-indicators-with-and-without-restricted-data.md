@@ -115,5 +115,5 @@ fwrite(as.data.frame(CommonFactor_gsem$results), "data/LDSCoutput_1_results.csv"
 
 ## 2. Examine changes in model fit and parameters compared to the original model
 
-For this step, you should compare the model fit and the results from your `LDSCoutput_1_results.csv` output to the model fit and the results of the output of the model with restricted data. 
+For this step, you should compare the model fit and the results from your `LDSCoutput_1_results.csv` output to the model fit and the results of the output of the model with restricted data. You can make a table (Table S2) and a graph (Fig.2).
 
