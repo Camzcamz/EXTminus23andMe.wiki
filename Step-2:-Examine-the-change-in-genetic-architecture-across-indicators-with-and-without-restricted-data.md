@@ -17,15 +17,7 @@ library(GenomicSEM)
 
 ### 1.1. munge the summary statistics 
 ```
-```
-
-### 1.2. Run the factor model on the summary statistics of the indicators without restricted data
-```
-```
-
-### 1. Run the multivariable LDSC
-```
-# identify the summary statistics to be used as input for Genomic SEM analyses.
+# provide the path to the summary statistics
 files = c("data/CLEANED.A_ADHD_PGC_2017_no_OR.tbl",
           "data/CLEANED.UKB_A_AGE_FIRST_SEX.gz",
           "data/EXTERNALIZING_MA_Problematic_drinking_2019_08_29.tbl.gz",
@@ -34,6 +26,34 @@ files = c("data/CLEANED.A_ADHD_PGC_2017_no_OR.tbl",
           "data/CLEANED.UKB_G_NUM_SEX_PARTNERS.gz",
           "data/EXTERNALIZING_MA_General_Risk_Tolerance_2019_10_03.tbl.gz")
 
+# set names for input traits.
+trait.names = c("ADHD",
+                "AGE_FIRST_SEX_REV_CODED",
+                "ALCOHOL_PROB",
+                "EVER_CANNABIS",
+                "EVER_SMOKER",
+                "NUM_SEX_PARTNER",
+                "RISK_TOL")
+
+# set sample size for input traits.
+sample.prev = c(.36, NA, NA, .265, .499, NA, .26)
+population.prev = c(.05, NA, NA, .22, .46, NA, .26)
+
+# set the reference data
+info.filter = 0.90
+maf.filter = 0.01
+hm3 = "data/w_hm3.snplist.bz2"
+
+# munge the summary statistics files
+munge(files = files,
+      hm3 = hm3,
+      trait.names = trait.names,
+      info.filter = info.filter,
+      maf.filter = maf.filter)
+```
+
+### 1.2. Run the multivariable LDSC
+```
 # set names for input traits
 trait.names = c("ADHD",
                 "AGE_FIRST_SEX_REV_CODED",
