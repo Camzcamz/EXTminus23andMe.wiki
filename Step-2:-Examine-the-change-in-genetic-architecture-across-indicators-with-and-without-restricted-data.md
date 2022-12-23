@@ -57,10 +57,6 @@ traits = c("ADHD.sumstats.gz",
 sample.prev = c(.36, NA, NA, .265, .499, NA, .26)
 population.prev = c(.05, NA, NA, .22, .46, NA, .26)
 
-# set flags for multivariate GWAS.
-se.logit = c(T, F, F, F, F, F, F)
-OLS = c(T, T, T, F, F, T, F)
-linprob = c(F, F, F, T, T, F, T)
 
 # munge the summary statistics files##
 munge(files = files,
