@@ -2,8 +2,6 @@
 
 The following code was adapted by [Camille Michèle Williams](https://github.com/Camzcamz) from Richard Karlsson Linnér ([`Karlsson Linnér et al., 2021`](https://www.nature.com/articles/s41593-021-00908-3))
 
-### 1.1. Run the factor model on the summary statistics of the indicators without restricted data
-
 You'll need the LDSC scores calculated in European ancestries individuals from the 1000 Genomes Project (`eur_w_ld_chr`) to run the following script in R. 
 
 You can download the `eur_w_ld_chr` folder [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). 
@@ -15,6 +13,14 @@ For details on Genomic SEM please see this [page](https://github.com/GenomicSEM/
 ```
 library(data.table)
 library(GenomicSEM)
+```
+
+### 1.1. munge the summary statistics 
+```
+```
+
+### 1.2. Run the factor model on the summary statistics of the indicators without restricted data
+```
 ```
 
 ### 1. Run the multivariable LDSC
