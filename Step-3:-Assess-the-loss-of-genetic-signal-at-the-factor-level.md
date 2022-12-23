@@ -2,7 +2,7 @@
 
 The code in this section is made for R. Please make sure you have the latest versions of the packages installed. 
 
-We assume that you already [munged the summary statistics](https://github.com/Camzcamz/EXTminus23andMe/wiki/Step-2:-Examine-the-change-in-genetic-architecture-across-indicators-with-and-without-restricted-data#11-munge-the-summary-statistics) and [calculated the multivariable LDSC](https://github.com/Camzcamz/EXTminus23andMe/wiki/Step-2:-Examine-the-change-in-genetic-architecture-across-indicators-with-and-without-restricted-data#12-run-the-multivariable-ldsc)calculated the multivariable LDSC in Step 2. 
+We assume that you already [munged the summary statistics](https://github.com/Camzcamz/EXTminus23andMe/wiki/Step-2:-Examine-the-change-in-genetic-architecture-across-indicators-with-and-without-restricted-data#11-munge-the-summary-statistics) and [calculated the multivariable LDSC](https://github.com/Camzcamz/EXTminus23andMe/wiki/Step-2:-Examine-the-change-in-genetic-architecture-across-indicators-with-and-without-restricted-data#12-run-the-multivariable-ldsc) in Step 2. 
 
 You'll need the HapMap3 reference file (`w_hm3.snplist.bz2`), and the 1000Genomes-based allele frequency reference files (`reference.1000G.maf.0.005.txt`) to run the following script in R. 
 
