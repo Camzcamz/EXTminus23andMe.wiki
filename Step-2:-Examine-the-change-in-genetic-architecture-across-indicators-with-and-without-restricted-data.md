@@ -1,6 +1,6 @@
 ## 1. Apply the original paper's factor model structure to the indicators' summary statistics without restricted data. 
 
-The following code was adapted by [Camille Michèle Williams](https://github.com/Camzcamz) from Richard Karlsson Linnér ([`Linnér et al., 2021`](https://www.nature.com/articles/s41593-021-00908-3))
+The following code was adapted by [Camille Michèle Williams](https://github.com/Camzcamz) from Richard Karlsson Linnér ([`Karlsson Linnér et al., 2021`](https://www.nature.com/articles/s41593-021-00908-3))
 
 ### 1.1. Run the factor model on the summary statistics of the indicators without restricted data
 
@@ -75,10 +75,7 @@ LDSCoutput <- ldsc(traits = traits,
 
 # Save a single object to a file
 saveRDS(LDSCoutput,file="data/LDSCoutput.rds")
-
 ```
-
-### 1.2. Estimate SNP Effects
 
 ## 2. Examine changes in model fit and parameters compared to the original model
 
