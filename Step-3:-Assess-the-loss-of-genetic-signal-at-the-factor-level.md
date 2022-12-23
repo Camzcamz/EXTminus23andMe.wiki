@@ -37,7 +37,7 @@ population.prev = c(.05, NA, NA, .22, .46, NA, .26)
 info.filter = 0.90
 maf.filter = 0.01
 
-# munge the summary statistics files##
+# munge the summary statistics files
 munge(files = files,
       hm3 = hm3,
       trait.names = trait.names,
@@ -155,10 +155,10 @@ A1<- select(Ref_df_3, c("SNP", "CHR", "POS", "CHR:POS", "A1", "A2", "FREQ.A1", "
 fwrite(A1,"data/GSEM.GWAS.EXTERNALIZING.excl23andMe.csv")
 ```
 
-2. Examine the genetic correlation between the latent factor of the original model and the latent factor of the model without restricted data using bivariate LDSC regression (Builk et al., 2015)
+## 2. Examine the genetic correlation between the latent factor of the original model and the latent factor of the model without restricted data using bivariate LDSC regression (Builk et al., 2015)
 
 
-3. Estimated the decrease in genetic signal 
+## 3. Estimated the decrease in genetic signal 
 
 
-4. Estimate the change in power following restricted data removal. 
+## 4. Estimate the change in power following restricted data removal. 
