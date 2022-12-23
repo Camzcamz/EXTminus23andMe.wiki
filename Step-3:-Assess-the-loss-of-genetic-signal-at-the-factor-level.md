@@ -163,7 +163,7 @@ A1<- select(Ref_df_3, c("SNP", "CHR", "POS", "CHR:POS", "A1", "A2", "FREQ.A1", "
 fwrite(A1,"data/GSEM.GWAS.EXTERNALIZING.excl23andMe.csv")
 ```
 
-## 2. Examine the genetic correlation between the latent factor of the original model and the latent factor of the model without restricted data using bivariate LDSC regression (Builk et al., 2015)
+## 2. Examine the genetic correlation between the latent factor of the original model and the latent factor of the model without restricted data using bivariate LDSC regression ([`Bulik et al., 2015`](https://www.nature.com/articles/ng.3211))
 
 
 ## 3. Estimated the decrease in genetic signal 
