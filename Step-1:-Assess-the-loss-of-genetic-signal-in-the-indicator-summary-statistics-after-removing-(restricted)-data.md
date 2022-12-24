@@ -61,7 +61,7 @@ do(
 
 module load 2019
 
-## ESTIMATE rG ##
+## ESTIMATE h2 of ADHD ##
 python /path_to_ldsc/ldsc/ldsc.py \
   --h2 /PATH/gwas_munged/MUNGED_HM3.excl23andMe/${file} \
   --ref-ld-chr /PATH/data/eur_w_ld_chr/ \
@@ -76,7 +76,7 @@ do(
 
 module load 2019
 
-## ESTIMATE rG ##
+## ESTIMATE bivariate rG of ADHD with the indicators in the factor model ##
 python /path_to_ldsc/ldsc/ldsc.py \
 --rg /PATH/gwas_munged/${file},\
 /PATH/gwas_munged/EXTERNALIZING_MA_EVER_CANNABIS_STRINGER+UKB_2022_03_03.sumstats.gz.sumstats.gz,\
