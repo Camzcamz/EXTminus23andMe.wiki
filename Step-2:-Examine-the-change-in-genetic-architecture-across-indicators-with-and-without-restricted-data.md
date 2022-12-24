@@ -1,7 +1,5 @@
 ## 1. Apply the original paper's factor model structure to the indicators' summary statistics without restricted data. 
 
-The following code was adapted by [Camille Michèle Williams](https://github.com/Camzcamz) from Richard Karlsson Linnér ([`Karlsson Linnér et al., 2021`](https://www.nature.com/articles/s41593-021-00908-3))
-
 You'll need the LDSC scores calculated in European ancestries individuals from the 1000 Genomes Project (`eur_w_ld_chr`) to run the following script in R. 
 
 You can download the `eur_w_ld_chr` folder [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). 
