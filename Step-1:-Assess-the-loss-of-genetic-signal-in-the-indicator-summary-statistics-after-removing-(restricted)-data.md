@@ -18,8 +18,83 @@ Activate the conda environment with LDSC’s dependencies
 conda activate ldsc
 ```
 
-Munge statistics of each of your indicators after replacing your `path_to_ldsc`, `path_to_sumstats`, `path_to_munged_output`, and `path_to_hm3`. As an example, we used the ADHD summary statistics. 
+Munge statistics of each of your indicators after replacing your `path_to_ldsc`, `path_to_sumstats`, `path_to_munged_output`, and `path_to_hm3`. As an example, we used the ADHD summary statistics, which we save in a `munged_gwas` folder.
 
 ```
-path_to_ldsc/ldsc/munge_sumstats.py   --sumstats path_to_sumstats/ADHD_sumstats.txt   --out path_to_munged_output/ADHD_sumstats.sumstats.gz   --chunksize 500000   --merge-alleles path_to_hm3/w_hm3.snplist
+path_to_ldsc/ldsc/munge_sumstats.py   --sumstats path_to_sumstats/ADHD_sumstats.txt   --out path_to_munged_output/munged_gwas/ADHD_sumstats.sumstats.gz   --chunksize 500000   --merge-alleles path_to_hm3/w_hm3.snplist
 ```
+
+### 2.1. Munge each of your summary statistics using terminal
+
+Create a bash script to examine the bivariate correlation of a trait (here, ADHD) and the indicators in your factor model (e.g. Age of First Sex, Number of sexual partners, ...). 
+
+Replace PATH with the `path` of your folder with the `data`, `gwas_munged`, and `OUTPUT` folders. Make sure you have the (`eur_w_ld_chr`) folder in `your` folder, which can be downloaded [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). 
+
+Input the `path_to_ldsc`. 
+
+```
+#!/bin/bash
+#SBATCH -t 1:00:00  ## wall clock time
+#SBATCH -N 1 -c1  ## Number of nodes
+#SBATCH -p staging
+
+echo
+echo "Script executed:"
+date
+echo
+
+date_var=$(date  +"%Y_%m_%d")
+mkdir -p /PATH/OUTPUT/rg_${date_var} 
+
+#==============================================================================#
+# ESTIMATE LD Score regression
+#==============================================================================#
+
+cd /PATH/munged_gwas/
+file_list="CLEANED.A_ADHD_PGC_2017_no_OR.sumstats.gz"
+cd PATH
+
+
+for file in ${file_list}
+do(
+
+module load 2019
+
+## ESTIMATE rG ##
+python /path_to_ldsc/ldsc/ldsc.py \
+--rg /PATH/gwas_munged/${file},\
+/PATH/gwas_munged/EXTERNALIZING_MA_EVER_CANNABIS_STRINGER+UKB_2022_03_03.sumstats.gz.sumstats.gz,\
+/PATH/gwas_munged/EXTERNALIZING_MA_SMOKE_EVER.GSCAN+UKB.2022_03_03.sumstats.gz.sumstats.gz,\
+/PATH/gwas_munged/CLEANED.UKB_G_NUM_SEX_PARTNERS.sumstats.gz.sumstats.gz,\
+/PATH/gwas_munged/CLEANED.UKB_A_AGE_FIRST_SEX.sumstats.gz.sumstats.gz,\
+/PATH/gwas_munged/EXTERNALIZING_MA_Problematic_drinking_2019_08_29.sumstats.gz.sumstats.gz,\
+/PATH/gwas_munged/MUNGED_HM3.excl23andMe/EXTERNALIZING_MA_General_Risk_Tolerance_2019_10_03.sumstats.gz.sumstats.gz \
+--ref-ld-chr /PATH/data/eur_w_ld_chr/ \
+--w-ld-chr /PATH/data/eur_w_ld_chr/ \
+--out /PATH/OUTPUT/rg_${date_var}/rg.${file}.ALL_other
+wait
+
+)
+done
+wait
+
+#==============================================================================#
+echo
+echo "Script finished:"
+echo
+date
+echo
+#==============================================================================#
+# END OF SCRIPT ##
+#==============================================================================#
+````
+
+Run the bash script in your terminal 
+
+```
+bash Name_of_your-bash_script.sh
+```
+
+Repeat this step for each indicator in your factor model. 
+
+2.3. Create a bivariate Genetic Correlation Matrix
