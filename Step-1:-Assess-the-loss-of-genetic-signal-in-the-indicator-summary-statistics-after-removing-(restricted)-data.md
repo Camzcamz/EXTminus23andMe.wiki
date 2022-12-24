@@ -45,15 +45,31 @@ echo
 
 date_var=$(date  +"%Y_%m_%d")
 mkdir -p /PATH/OUTPUT/rg_${date_var} 
+mkdir -p /PATH/OUTPUT/h2_${date_var} 
 
 #==============================================================================#
 # ESTIMATE LD Score regression
 #==============================================================================#
 
 cd /PATH/munged_gwas/
-file_list="CLEANED.A_ADHD_PGC_2017_no_OR.sumstats.gz"
+file_list="CLEANED.A_ADHD_PGC_2017_no_OR.sumstats.gz.sumstats.gz"
 cd PATH
 
+
+for file in ${file_list}
+do(
+
+module load 2019
+
+## ESTIMATE rG ##
+python /path_to_ldsc/ldsc/ldsc.py \
+  --h2 /PATH/gwas_munged/MUNGED_HM3.excl23andMe/${file} \
+  --ref-ld-chr /PATH/data/eur_w_ld_chr/ \
+  --w-ld-chr /PATH/data/eur_w_ld_chr/ \
+  --out /PATH/OUTPUT/h2_${date_var}/h2.${file}
+)
+done
+wait
 
 for file in ${file_list}
 do(
