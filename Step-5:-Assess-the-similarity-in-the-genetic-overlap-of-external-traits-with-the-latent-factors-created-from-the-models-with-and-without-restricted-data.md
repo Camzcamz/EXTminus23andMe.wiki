@@ -11,10 +11,9 @@ Please ensure that the following R packages are downloaded: [pbmcapply](https://
 ### 1) INPUT: munged summary statistics files of traits of your interest
 Example with detailed code available [here](https://github.com/GenomicSEM/GenomicSEM/wiki/3.-Models-without-Individual-SNP-effects#step-1-munge-the-summary-statistics). Note that, for binary traits, Genomic SEM uses genetic covariance and heritability estimates on liability scale. You need to provide population and sample prevalence estimates for this. 
 
-### 2) USE :
-Two ways: 1. use EXT_RG_MAIN() function within an R session 2. Run "Rscript EXT_RG.R INPUT_FILE" with an INPUT_FILE prepared in advance.  
+### 2) USE - Two ways: 
 
-#### 1. Use EXT_RG_MAIN() function (example in EXAMPLE1.R)
+#### Way 1: Use EXT_RG_MAIN() function (example in EXAMPLE1.R) in an R session
    - The function takes 4 inputs:
        1) file_vec: a vector containing the full path to the munged summary statistics files
        2) trait.name_vec: a vector containing the trait names (of your choice)
@@ -23,9 +22,8 @@ Two ways: 1. use EXT_RG_MAIN() function within an R session 2. Run "Rscript EXT_
     ## NOTE: Each vector here should have the same order of your traits
        5) cores: number of threads to run the function with multiple traits in parallel. 
 
-#### 2. Use EXT_RG.R script with Rscript command (example in EXAMPLE2.sh)
+#### Way 2: Run "Rscript EXT_RG.R INPUT_FILE" with an INPUT_FILE prepared in advance and the with Rscript command (example in EXAMPLE2.sh) 
    - Usage:  Rscript EXT_RG.R 1_INPUT 2_OUTPUT_PREFIX 3_NUMBER_OF_THREADS
-
       - 1_INPUT: delimited text file with
                 # column 1: path to munged sumstat files
                 # column 2: trait names (white space must not be included, unless you delimit the columns with comma or tab)
