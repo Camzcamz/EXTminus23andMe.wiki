@@ -1,20 +1,18 @@
 ## 1. Apply the original paper's factor model structure to the indicators' summary statistics without restricted data. 
 
-You'll need the LDSC scores calculated in European ancestries individuals from the 1000 Genomes Project (`eur_w_ld_chr`) to run the following script in R. 
+You'll need the LDSC scores calculated in European ancestries individuals from the 1000 Genomes Project (`eur_w_ld_chr`) to run the following script in R. The `eur_w_ld_chr` folder can be downloaded [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). 
 
-You can download the `eur_w_ld_chr` folder [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). 
-
-Once you have this folder and you made sure that you have the latest versions of the following packages, you can run the following script in R. 
+You'll also need to load the following R packages after installing them: [data.table](https://github.com/Rdatatable/data.table) and [GenomicSEM](https://github.com/GenomicSEM/GenomicSEM). 
 
 For details on Genomic SEM please see this [page](https://github.com/GenomicSEM/GenomicSEM/wiki/3.-Models-without-Individual-SNP-effects).  
 
-```
-library(data.table)
-library(GenomicSEM)
-```
 
 ### 1.1. munge the summary statistics 
 ```
+# load packages
+library(data.table)
+library(GenomicSEM)
+
 # provide the path to the summary statistics
 files = c("data/CLEANED.A_ADHD_PGC_2017_no_OR.tbl",
           "data/CLEANED.UKB_A_AGE_FIRST_SEX.gz",
@@ -88,7 +86,6 @@ LDSCoutput <- ldsc(traits = traits,
 
 # Save a single object to a file
 saveRDS(LDSCoutput,file="data/LDSCoutput_1.rds")
-
 ```
 
 ### 3. Run Genomic SEM without estimating SNP effects
