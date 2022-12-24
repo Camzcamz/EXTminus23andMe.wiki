@@ -1,28 +1,20 @@
-# Examine the genetic correlations using LDSC from genomic SEM (Grotzin) between the summary statistics of the latent factor and the summary statistics of phenotypes related to the latent factor. 
+## Goal:  Examine the genetic correlations using LDSC from genomic SEM (Grotzin) between the summary statistics of the latent factor and the summary statistics of traits of interest. 
 
-We provide a wrapper [EXT_RG_wrapper.zip](https://github.com/Camzcamz/EXTminus23andMe/blob/main/EXT_RG_wrapper.zip) to perform these analyses.
-The readme is provided below: 
+### We provide a wrapper [EXT_RG_wrapper.zip](https://github.com/Camzcamz/EXTminus23andMe/blob/main/EXT_RG_wrapper.zip) to estimating the genetic correlation between Externalizing without 23andMe data (EXT minus 23andme) and traits of interest. 
 
-
-## 1) Genomic SEM Wrapper for estimating the genetic correlation between EXT-23andme and traits of your interest
-This wrapper runs the Genomic SEM to estimate the genetic correlation between EXT-23andme and traits of your interest. 
-
-The zip file contains some of the Genomic SEM source codes (version as of 24.03.2022) downloaded from https://github.com/GenomicSEM/GenomicSEM. Please make sure you cite the original Genomic SEM paper: https://www.nature.com/articles/s41467-019-09718-5
+The zip file contains some of the Genomic SEM source codes (version as of 24.03.2022) downloaded [here](https://github.com/GenomicSEM/GenomicSEM). Please make sure you cite the original Genomic SEM [paper](https://www.nature.com/articles/s41467-019-09718-5). 
 
 The Genomic SEM codes in this wrapper were slightly modified to skip redundant and repeated computations.
 
-## 2) Dependencies (R packages): GenomicSEM, pbmcapply 
+Please ensure that the following R packages are downloaded: [pbmcapply](https://github.com/kvnkuang/pbmcapply) and [GenomicSEM](https://github.com/GenomicSEM/GenomicSEM)
 
-### Required inputs
-1. munged summary statistics files of traits of your interest
-   - Please read https://github.com/GenomicSEM/GenomicSEM/wiki/3.-Models-without-Individual-SNP-effects#step-1-munge-the-summary-statistics)
+### 1) INPUT: munged summary statistics files of traits of your interest
+Example with detailed code available [here](https://github.com/GenomicSEM/GenomicSEM/wiki/3.-Models-without-Individual-SNP-effects#step-1-munge-the-summary-statistics). Note that, for binary traits, Genomic SEM uses genetic covariance and heritability estimates on liability scale. You need to provide population and sample prevalence estimates for this. 
 
-Note that, for binary traits, Genomic SEM uses genetic covariance and heritability estimates on liability scale. You need to provide population and sample prevalence estimates for this. 
-
-## 3) Using the wrapper:
+### 2) USE :
 Two ways: 1. use EXT_RG_MAIN() function within an R session 2. Run "Rscript EXT_RG.R INPUT_FILE" with an INPUT_FILE prepared in advance.  
 
-### 1. Use EXT_RG_MAIN() function (example in EXAMPLE1.R)
+#### 1. Use EXT_RG_MAIN() function (example in EXAMPLE1.R)
    - The function takes 4 inputs:
        1) file_vec: a vector containing the full path to the munged summary statistics files
        2) trait.name_vec: a vector containing the trait names (of your choice)
@@ -31,7 +23,7 @@ Two ways: 1. use EXT_RG_MAIN() function within an R session 2. Run "Rscript EXT_
     ## NOTE: Each vector here should have the same order of your traits
        5) cores: number of threads to run the function with multiple traits in parallel. 
 
-### 2. Use EXT_RG.R script with Rscript command (example in EXAMPLE2.sh)
+#### 2. Use EXT_RG.R script with Rscript command (example in EXAMPLE2.sh)
    - Usage:  Rscript EXT_RG.R 1_INPUT 2_OUTPUT_PREFIX 3_NUMBER_OF_THREADS
 
       - 1_INPUT: delimited text file with
@@ -42,7 +34,7 @@ Two ways: 1. use EXT_RG_MAIN() function within an R session 2. Run "Rscript EXT_
       - 2_OUTPUT_PREFIX: prefix for the output file
       - 3_NUMBER_OF_THREADS: number of threads to run the function with multiple traits in parallel.                  
 
-## 4) Output
+### 4) OUTPUT:
 Table with 4 columns:
 - TRAIT: trait names as you specified 
 - RG: genetic correlation estimates
