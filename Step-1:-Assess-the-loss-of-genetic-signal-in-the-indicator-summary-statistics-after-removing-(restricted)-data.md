@@ -24,7 +24,7 @@ Munge statistics of each of your indicators after replacing your `path_to_ldsc`,
 path_to_ldsc/ldsc/munge_sumstats.py   --sumstats path_to_sumstats/ADHD_sumstats.txt   --out path_to_munged_output/munged_gwas/ADHD_sumstats.sumstats.gz   --chunksize 500000   --merge-alleles path_to_hm3/w_hm3.snplist
 ```
 
-### 2.1. Munge each of your summary statistics using terminal
+### 2.2. Create the bash script
 
 Create a bash script to examine the bivariate correlation of a trait (here, ADHD) and the indicators in your factor model (e.g. Age of First Sex, Number of sexual partners, ...). 
 
@@ -89,12 +89,14 @@ echo
 #==============================================================================#
 ````
 
-Run the bash script in your terminal 
+### 2.3. Run the bash script in your terminal 
+
+Decide on the name_of_your_bash_script. The output will be located in the OUTPUT folder, in a folder the date with the date of the analysis. 
 
 ```
-bash Name_of_your-bash_script.sh
+bash name_of_your_bash_script.sh
 ```
 
 Repeat this step for each indicator in your factor model. 
 
-2.3. Create a bivariate Genetic Correlation Matrix
+## 3. Create a bivariate Genetic Correlation Matrix
