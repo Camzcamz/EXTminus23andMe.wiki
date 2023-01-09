@@ -1,4 +1,4 @@
-## 1. Report the change in sample size of the summary statistics with and without restricted data. 
+## 1. Report the change in the sample size of the summary statistics with and without restricted data. 
 
 If you are interested in binary traits, make sure you are correctly calculating the N effective (Neff) and the sum of Neff for meta-analyses by visiting this [page](https://github.com/GenomicSEM/GenomicSEM/wiki/2.1-Calculating-Sum-of-Effective-Sample-Size-and-Preparing-GWAS-Summary-Statistics)!
  
@@ -26,7 +26,9 @@ path_to_ldsc/ldsc/munge_sumstats.py   --sumstats path_to_sumstats/ADHD_sumstats.
 
 ### 2.2. Create the bash script
 
-Create a bash script to examine the heritability of each indicator and the bivariate correlation of a trait (here, ADHD) and the indicators in your factor model (e.g. Age of First Sex, Number of sexual partners, ...). The following script was adapted by Camille M. Williams from Richard K. Linnér. Richard K. Linnér cleaned the summary statistics as described in the [original paper] (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8484054/) and removed 23andMe data when applicable. 
+Create a bash script to examine the heritability of each indicator and the bivariate correlation of a trait (here, ADHD) and the indicators in your factor model (e.g. Age of First Sex, Number of sexual partners, ...). 
+
+The following script was adapted by Camille M. Williams from Richard K. Linnér, who also prepared the summary statistics as described in the [original paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8484054/) and removed 23andMe data when applicable.
 
 Replace PATH with the `path` of your folder with the `data`, `gwas_munged`, and `OUTPUT` folders. Make sure you have the (`eur_w_ld_chr`) folder in `your` folder, which can be downloaded [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). 
 
