@@ -170,3 +170,12 @@ fwrite(A1,"data/GSEM.GWAS.EXTERNALIZING.excl23andMe.csv")
 
 
 ## 4. Estimate the change in power following restricted data removal. 
+You can use the function below to compute the statistical power for the genome-wide significance level (5e-8). 
+```
+power_gw <- function(N, R2){
+    # N: GWAS sample size
+    # R2: Effect size in R-squared. Must be between 0 and 1 (not in % scale)        
+pchisq(qchisq(5e-8, 1, lower.tail = FALSE), 1, ncp = N * R2, lower.tail = FALSE)
+}
+```
+For example, to compute the power for the sample size = 1492085 and $R^2$=0.0038%
