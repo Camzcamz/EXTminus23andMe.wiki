@@ -182,3 +182,4 @@ For example, to compute the power for the sample size = 1492085 and $R^2$=0.0038
 ```
 power_gw(1492085, 0.000038)
 ```
+which gives 0.981.
