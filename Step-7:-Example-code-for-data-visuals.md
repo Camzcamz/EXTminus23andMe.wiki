@@ -24,7 +24,7 @@ p_load(ggridges,
        tidyverse)
 ```
 
-# Example 1: 
+# Example 1
 ## Matrices of bivariate _rG_, _h2_, and SE for indicator GWAS (Figure 1)
 
 Files (.csv) needed: 
@@ -145,7 +145,7 @@ fig1 <- mat1_plot + (wrap_elements(minus))  + mat2_plot + (wrap_elements(equals)
         legend.key.height = unit(1.25, "cm"))
 ```
 
-# Example 2: 
+# Example 2 
 ## Coefficient plot of rG with external traits (Figure 3)
 
 Files (.csv) needed:
@@ -242,7 +242,7 @@ AAABB
 fig3 <- coef_plot + marginal_full + marginal_ds + plot_layout(design = layout)
 ```
 
-# Example 3: 
+# Example 3 
 ## Polygenic predictions plot
 
 There are many ways of visualizing the relative performance of measures to compare specifications. We opted to combine metrics of performance (r2) and uncertainty (95% ci) to show how full and downsampled PGSs predicted in the phenotypic space relative to each other. Specifically, we computed the ratio of r2 (r2_ds/r2_full)for each phenotype prediction and the absolute (%) overlap between the 95% cis of the r2. The code below shows how these were computed and visualized. 
