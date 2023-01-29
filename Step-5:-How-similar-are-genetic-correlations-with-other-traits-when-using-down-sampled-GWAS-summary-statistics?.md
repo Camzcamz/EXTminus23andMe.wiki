@@ -32,7 +32,7 @@ Example with detailed code available [here](https://github.com/GenomicSEM/Genomi
       - 2_OUTPUT_PREFIX: prefix for the output file
       - 3_NUMBER_OF_THREADS: number of threads to run the function with multiple traits in parallel.                  
 
-### 4) OUTPUT:
+### 3) OUTPUT:
 Table with 4 columns:
 - TRAIT: trait names as you specified 
 - RG: genetic correlation estimates
