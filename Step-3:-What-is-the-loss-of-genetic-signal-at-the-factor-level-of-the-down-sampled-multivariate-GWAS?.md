@@ -175,7 +175,7 @@ Activate the conda environment with LDSC’s dependencies
 conda activate ldsc
 ```
 
-Munge statistics of your multivariate GWAS with and without restricted data after replacing your `path_to_ldsc`, `path_to_sumstats`, `path_to_munged_output`, and `path_to_hm3`. As an example, we used the ADHD summary statistics, which we save in a `munged_gwas` folder.
+Munge statistics of your multivariate GWAS with and without restricted data after replacing your `path_to_ldsc`, `path_to_sumstats`, `path_to_munged_output`, and `path_to_hm3`. As an example, we used the EXT summary statistics without restricted data, which we save in a `munged_gwas` folder.
 
 ```
 path_to_ldsc/ldsc/munge_sumstats.py   --sumstats path_to_sumstats/GSEM.GWAS.EXTERNALIZING.excl23andMe.csv   --out path_to_munged_output/munged_gwas/GSEM.GWAS.EXTERNALIZING.excl23andME.sumstats.gz   --chunksize 500000   --merge-alleles path_to_hm3/w_hm3.snplist
