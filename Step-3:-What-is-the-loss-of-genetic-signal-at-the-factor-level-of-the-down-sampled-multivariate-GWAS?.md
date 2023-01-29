@@ -165,9 +165,100 @@ fwrite(A1,"data/GSEM.GWAS.EXTERNALIZING.excl23andMe.csv")
 
 ## 2. Examine the genetic correlation between the latent factor of the original model and the latent factor of the model without restricted data using bivariate LDSC regression ([`Bulik et al., 2015`](https://www.nature.com/articles/ng.3211))
 
+### 2.1. Munge each of your summary statistics using terminal
+
+First, make sure that you have [`ldsc`](https://github.com/bulik/ldsc) downloaded and the [`w_hm3.snplist`](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v/folder/48313001768) is downloaded in your `data` folder.
+
+Activate the conda environment with LDSC’s dependencies
+
+```
+conda activate ldsc
+```
+
+Munge statistics of your multivariate GWAS with and without restricted data after replacing your `path_to_ldsc`, `path_to_sumstats`, `path_to_munged_output`, and `path_to_hm3`. As an example, we used the ADHD summary statistics, which we save in a `munged_gwas` folder.
+
+```
+path_to_ldsc/ldsc/munge_sumstats.py   --sumstats path_to_sumstats/GSEM.GWAS.EXTERNALIZING.excl23andMe.csv   --out path_to_munged_output/munged_gwas/GSEM.GWAS.EXTERNALIZING.excl23andME.sumstats.gz   --chunksize 500000   --merge-alleles path_to_hm3/w_hm3.snplist
+```
+
+### 2.2. Create the bash script
+
+The following script was adapted by Camille M. Williams from Richard K. Linnér.
+
+Create a bash script to examine the heritability of each indicator and the bivariate correlation of a trait (here, ADHD) and the indicators in your factor model (e.g. Age of First Sex, Number of sexual partners, ...). 
+
+Replace PATH with the `path` of your folder with the `data`, `gwas_munged`, and `OUTPUT` folders. Make sure you have the (`eur_w_ld_chr`) folder in `your` folder, which can be downloaded [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). 
+
+Input the `path_to_ldsc`. 
+
+```
+#!/bin/bash
+#SBATCH -t 1:00:00  ## wall clock time
+#SBATCH -N 1 -c1  ## Number of nodes
+#SBATCH -p staging
+
+echo
+echo "Script executed:"
+date
+echo
+
+date_var=$(date  +"%Y_%m_%d")
+mkdir -p /PATH/OUTPUT/rg_${date_var} 
+mkdir -p /PATH/OUTPUT/h2_${date_var} 
+
+#==============================================================================#
+# ESTIMATE LD Score regression
+#==============================================================================#
+
+cd /PATH/munged_gwas/
+file_list="GSEM.GWAS.EXTERNALIZING.excl23andME.sumstats.gz.sumstats.gz"
+cd PATH
+
+for file in ${file_list}
+do(
+
+module load 2019
+
+## ESTIMATE bivariate rG of ADHD with the indicators in the factor model ##
+python /path_to_ldsc/ldsc/ldsc.py \
+--rg /PATH/gwas_munged/${file},\
+/PATH/gwas_munged/EXTERNALIZING_WITH_23ANDME.sumstats.gz.sumstats.gz,\
+--ref-ld-chr /PATH/data/eur_w_ld_chr/ \
+--w-ld-chr /PATH/data/eur_w_ld_chr/ \
+--out /PATH/OUTPUT/rg_${date_var}/rg.${file}.ALL_other
+wait
+
+)
+done
+wait
+
+#==============================================================================#
+echo
+echo "Script finished:"
+echo
+date
+echo
+#==============================================================================#
+# END OF SCRIPT ##
+#==============================================================================#
+````
+
+### 2.3. Run the bash script in your terminal 
+
+Decide on the name_of_your_bash_script. The output will be located in the OUTPUT folder, in a folder the date with the date of the analysis. 
+
+```
+bash name_of_your_bash_script.sh
+```
 
 ## 3. Estimated the decrease in genetic signal 
 
+Calculate the mean chi-square of the summary statistics from the original multivariate GWAS and pf the summary statistics of the multivariate GWAS without restricted data from the Z estimate of each genomic SEM output. 
+
+```
+Genomic_SEM_output$ChiSQ <- (Genomic_SEM_output$Z)^2
+mean(Genomic_SEM_output$ChiSQ)
+```
 
 ## 4. Estimate the change in power following restricted data removal. 
 You can use the function below to compute the statistical power for the genome-wide significance level (5e-8). 
