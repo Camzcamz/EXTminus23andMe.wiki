@@ -1,6 +1,6 @@
 ## Goal:  Examine the genetic correlations using LDSC from genomic SEM (Grotzin) between the summary statistics of the latent factor and the summary statistics of traits of interest. 
 
-### We provide a wrapper [EXT_RG_wrapper.zip](https://github.com/Camzcamz/EXTminus23andMe/blob/main/EXT_RG_wrapper.zip) to estimating the genetic correlation between Externalizing without 23andMe data (EXT minus 23andme) and traits of interest. 
+### We provide a wrapper to estimate the genetic correlation between Externalizing without 23andMe data (EXT minus 23andme) and traits of interest. 
 
 The zip file contains some of the Genomic SEM source codes (version as of 24.03.2022) downloaded [here](https://github.com/GenomicSEM/GenomicSEM). Please make sure you cite the original Genomic SEM [paper](https://www.nature.com/articles/s41467-019-09718-5). 
 
