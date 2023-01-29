@@ -120,3 +120,5 @@ bash name_of_your_bash_script.sh
 Repeat this step for each indicator in your factor model. 
 
 ## 3. Create a bivariate Genetic Correlation Matrix
+
+See this page for [example](https://github.com/Camzcamz/EXTminus23andMe/wiki/Step-7:-Example-code-for-data-visuals) scripts for data visualization. 
