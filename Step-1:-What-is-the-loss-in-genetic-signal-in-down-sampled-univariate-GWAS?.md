@@ -88,7 +88,7 @@ python /path_to_ldsc/ldsc/ldsc.py \
 /PATH/gwas_munged/CLEANED.UKB_G_NUM_SEX_PARTNERS.sumstats.gz.sumstats.gz,\
 /PATH/gwas_munged/CLEANED.UKB_A_AGE_FIRST_SEX.sumstats.gz.sumstats.gz,\
 /PATH/gwas_munged/EXTERNALIZING_MA_Problematic_drinking_2019_08_29.sumstats.gz.sumstats.gz,\
-/PATH/gwas_munged/MUNGED_HM3.excl23andMe/EXTERNALIZING_MA_General_Risk_Tolerance_2019_10_03.sumstats.gz.sumstats.gz \
+/PATH/gwas_munged/EXTERNALIZING_MA_General_Risk_Tolerance_2019_10_03.sumstats.gz.sumstats.gz \
 --ref-ld-chr /PATH/data/eur_w_ld_chr/ \
 --w-ld-chr /PATH/data/eur_w_ld_chr/ \
 --out /PATH/OUTPUT/rg_${date_var}/rg.${file}.ALL_other
