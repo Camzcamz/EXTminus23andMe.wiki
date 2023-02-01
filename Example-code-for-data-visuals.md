@@ -92,7 +92,7 @@ mat_diff <- mat1 - mat2
 ### Step 6 - Visualize
 
 #### Option #1: corrplot (no formatting needed)
-#### Option #2: ggplot2 (convert to tidy (long) format)
+#### Option #2: ggplot2 (convert to tidy [long] format)
 
 #### Option #2 Example:
 ```
@@ -243,9 +243,9 @@ fig3 <- coef_plot + marginal_full + marginal_ds + plot_layout(design = layout)
 ```
 
 # Example 3 
-## Polygenic predictions plot
+## Polygenic prediction plot
 
-There are many ways of visualizing the relative performance of measures to compare specifications. We opted to combine metrics of performance (r2) and uncertainty (95% ci) to show how full and downsampled PGSs predicted in the phenotypic space relative to each other. Specifically, we computed the ratio of r2 (r2_ds/r2_full)for each phenotype prediction and the absolute (%) overlap between the 95% cis of the r2. The code below shows how these were computed and visualized. 
+We combined metrics of performance (r2) and precision (95% CI) to compare how well full and downsampled PGSs predicted related phenotypes in a target sample. Specifically, we computed the ratio of r2 (r2_ds/r2_full)for each phenotype prediction and the absolute (%) overlap between the 95% cis of the r2. The code below shows how these were computed and visualized. 
 
 Files (.csv) needed:
 1. Phenotypic predictions using PGS from full GWAS 
