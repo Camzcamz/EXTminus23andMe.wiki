@@ -1,6 +1,6 @@
-## 1. Apply the original paper's factor model structure to the indicators' summary statistics without restricted data. 
+## 1. Fit the original factor model structure with down-sampled summary statistics. 
 
-You'll need the LDSC scores calculated in European ancestries individuals from the 1000 Genomes Project (`eur_w_ld_chr`) to run the following script in R. The `eur_w_ld_chr` folder can be downloaded [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). 
+You'll need the LDSC scores calculated in European ancestry individuals from the 1000 Genomes Project (`eur_w_ld_chr`) to run the following script in R. The `eur_w_ld_chr` folder can be downloaded [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). 
 
 You'll also need to load the following R packages after installing them: [data.table](https://github.com/Rdatatable/data.table) and [GenomicSEM](https://github.com/GenomicSEM/GenomicSEM). 
 
@@ -111,5 +111,5 @@ fwrite(as.data.frame(CommonFactor_gsem$results), "data/LDSCoutput_1_results.csv"
 
 ## 2. Examine changes in model fit and parameters compared to the original model
 
-For this step, you should compare the model fit and the results from your `CommonFactor_gsem` output to the model fit and the results of the output of the model with restricted data. You can make a table (Table S2) and a graph (Fig.2).
+For this step, you should compare the model fit and results from your `CommonFactor_gsem` output using down-sampled summary statistics to the model fit and results of the output with the full summary statistics. You can make a table (Table S2) and a figure (Fig.2).
 
