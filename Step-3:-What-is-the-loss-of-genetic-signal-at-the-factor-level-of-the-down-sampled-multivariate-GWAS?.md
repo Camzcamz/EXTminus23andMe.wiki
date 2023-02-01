@@ -1,12 +1,12 @@
 ## 1. Calculate the SNP effects associated with the latent factor
 
-The code in this section is made for R. Please make sure you have the latest versions of the packages installed. 
+The code in this section is written in R. Please make sure you have the latest versions of the packages installed. 
 
 We assume that you already [munged the summary statistics](https://github.com/Camzcamz/EXTminus23andMe/wiki/Step-2:-Examine-the-change-in-genetic-architecture-across-indicators-with-and-without-restricted-data#11-munge-the-summary-statistics) and [calculated the multivariable LDSC](https://github.com/Camzcamz/EXTminus23andMe/wiki/Step-2:-Examine-the-change-in-genetic-architecture-across-indicators-with-and-without-restricted-data#12-run-the-multivariable-ldsc) in Step 2. 
 
 You'll need the HapMap3 reference file (`w_hm3.snplist.bz2`), and the 1000Genomes-based allele frequency reference files (`reference.1000G.maf.0.005.txt`) to run the following script in R. 
 
-You can download the `w_hm3.snplist.bz2` file and the `reference.1000G.maf.0.005.txt` file from [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). 
+You can download the `w_hm3.snplist.bz2` file and the `reference.1000G.maf.0.005.txt` file [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). 
 
 For a more detailed overview of estimating SNP effects please visit this [page](https://github.com/GenomicSEM/GenomicSEM/wiki/5.-User-Specified-Models-with-SNP-Effects). 
 
@@ -163,7 +163,7 @@ A1<- select(Ref_df_3, c("SNP", "CHR", "POS", "CHR:POS", "A1", "A2", "FREQ.A1", "
 fwrite(A1,"data/GSEM.GWAS.EXTERNALIZING.excl23andMe.csv")
 ```
 
-## 2. Examine the genetic correlation between the latent factor of the original model and the latent factor of the model without restricted data using bivariate LDSC regression ([`Bulik et al., 2015`](https://www.nature.com/articles/ng.3211))
+## 2. Estimate the genetic correlation between the latent factor of the original model and the latent factor of the model with down-sampled summary statistics using bivariate LDSC regression ([`Bulik et al., 2015`](https://www.nature.com/articles/ng.3211))
 
 ### 2.1. Munge each of your summary statistics using terminal
 
@@ -175,7 +175,7 @@ Activate the conda environment with LDSC’s dependencies
 conda activate ldsc
 ```
 
-Munge statistics of your multivariate GWAS with and without restricted data after replacing your `path_to_ldsc`, `path_to_sumstats`, `path_to_munged_output`, and `path_to_hm3`. As an example, we used the EXT summary statistics without restricted data, which we save in a `munged_gwas` folder.
+Munge statistics of your multivariate GWAS with full and down-sampled data after replacing your `path_to_ldsc`, `path_to_sumstats`, `path_to_munged_output`, and `path_to_hm3`. As an example, we used the EXT summary statistics without restricted data, which we save in a `munged_gwas` folder.
 
 ```
 path_to_ldsc/ldsc/munge_sumstats.py   --sumstats path_to_sumstats/GSEM.GWAS.EXTERNALIZING.excl23andMe.csv   --out path_to_munged_output/munged_gwas/GSEM.GWAS.EXTERNALIZING.excl23andME.sumstats.gz   --chunksize 500000   --merge-alleles path_to_hm3/w_hm3.snplist
@@ -185,7 +185,7 @@ path_to_ldsc/ldsc/munge_sumstats.py   --sumstats path_to_sumstats/GSEM.GWAS.EXTE
 
 The following script was adapted by Camille M. Williams from Richard K. Linnér.
 
-Create a bash script to examine the heritability of each indicator and the bivariate correlation of a trait (here, ADHD) and the indicators in your factor model (e.g. Age of First Sex, Number of sexual partners, ...). 
+Create a bash script to estimate the heritability of each indicator and the bivariate correlation of a trait (here, ADHD) and the indicators in your factor model (e.g. Age of First Sex, Number of sexual partners, ...). 
 
 Replace PATH with the `path` of your folder with the `data`, `gwas_munged`, and `OUTPUT` folders. Make sure you have the (`eur_w_ld_chr`) folder in `your` folder, which can be downloaded [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). 
 
@@ -253,14 +253,14 @@ bash name_of_your_bash_script.sh
 
 ## 3. Estimated the decrease in genetic signal 
 
-Calculate the mean chi-square of the summary statistics from the original multivariate GWAS and pf the summary statistics of the multivariate GWAS without restricted data from the Z estimate of each genomic SEM output. 
+Calculate the mean chi-square of the summary statistics from the original multivariate GWAS and the summary statistics of the multivariate GWAS with down-sampled data from the Z estimate of each genomic SEM output. 
 
 ```
 Genomic_SEM_output$ChiSQ <- (Genomic_SEM_output$Z)^2
 mean(Genomic_SEM_output$ChiSQ)
 ```
 
-## 4. Estimate the change in power following restricted data removal. 
+## 4. Estimate the change in power using down-sampled data. 
 You can use the function below to compute the statistical power for the genome-wide significance level (5e-8). 
 ```
 power_gw <- function(N, R2){
