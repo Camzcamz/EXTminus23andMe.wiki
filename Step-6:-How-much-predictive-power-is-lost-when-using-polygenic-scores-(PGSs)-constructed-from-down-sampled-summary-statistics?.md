@@ -1,5 +1,5 @@
 
-## 1. You'll first need to calculate polygenic scores (PGSs) for the latent factors of the model without restricted data. 
+## 1. You'll first need to calculate polygenic scores (PGSs) for the latent factor(s) from the model with down-sampled data. 
 
 Polygenic scores can be calculated using different methods. We used [`PRS-CS`](https://github.com/getian107/PRScs) ([Ge et al., 2019](https://www.nature.com/articles/s41467-019-09718-5)). 
 
