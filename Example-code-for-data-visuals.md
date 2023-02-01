@@ -3,7 +3,7 @@
 
 ***  
 
-This script provides example code for the data visualizations used in the article (DOI:), specifically Figures 1, 3 and 4. These examples are based on hypothetical datafiles containing output from LDSC and some sort of statistical analysis software (e.g., R, Stata) stored as .csv files. These examples demonstrate the process of data wrangling and visualization approaches used in the article. The examples are meant to provide insight into how the original visualizations were made in the hopes that anyone hoping to produce similar visualizations would have a head start on the process. As such, specific stylistic choices are almost entirely omitted; only the fundamentals of what is needed is covered below. 
+This script provides example code for the data visualizations used in the article (DOI:), specifically Figures 1, 3 and 4. These examples are based on hypothetical datafiles containing output from LDSC and results from polygenic prediction models. These examples demonstrate the process of data wrangling and visualization approaches used in the article. The examples are meant to provide insight into how the original visualizations were made in the hopes that anyone hoping to produce similar visualizations would have a head start on the process. As such, specific stylistic choices are almost entirely omitted; only the fundamentals of what is needed to reproduce the figures is covered below. 
 
 We (the authors) invite you to adapt the examples below for your own specific needs, making stylistic choices as you see fit.
 
@@ -33,8 +33,17 @@ Files (.csv) needed:
 
 ### Step 1 - Read in bivariate rg results from LDSC (phenotype names, rG, and SE)
 ```
-ldsc_bivar <- import("ldsc_bivariate_full.csv.csv") %>% 
-  select(p1, p2, rg, se)
+ldsc_bivar <- import("ldsc_bivariate_full.csv.csv") 
+head(ldsc_bivar)
+
+  trait1 trait2 rg     se
+1 A      B      0.6    0.02
+2 A      C      0.71   0.19 
+3 A      D      0.52   0.11 
+4 A      E      0.18   0.08 
+5 A      F      0.74   0.2  
+6 F      B      0.82   0.16 
+
 ```
 
 ### Step 2 - Create the mixed matrix (lower=rG, upper=SE) (check ordering)
@@ -42,22 +51,22 @@ ldsc_bivar <- import("ldsc_bivariate_full.csv.csv") %>%
 #### Step 2.1 - Format rG into matrix
 ```
 mat1_rg <- ldsc_bivar %>% 
-  select(p1,p2,rg) %>% 
-  arrange(p2, p1) %>%
-  pivot_wider(names_from=p1, 
+  select(trait1,trait2,rg) %>% 
+  arrange(trait2, trait1) %>%
+  pivot_wider(names_from=trait1, 
               values_from=rg) %>% 
-  select(-p2) %>% 
+  select(-trait2) %>% 
   as.matrix()
 ```
 
 #### Step 2.2 - Format SE into matrix
 ```
 mat1_se <- ldsc_bivar %>% 
-  select(p1,p2,se) %>% 
-  arrange(p2, p1) %>%
-  pivot_wider(names_from=p1, 
+  select(trait1,trait2,se) %>% 
+  arrange(trait2, trait1) %>%
+  pivot_wider(names_from=trait1, 
               values_from=se) %>% 
-  select(-p2) %>% 
+  select(-trait2) %>% 
   as.matrix()
 ```
 
@@ -74,6 +83,15 @@ mat1[upper.tri(mat1)] <- mat1_se[upper.tri(mat1_se)]
 ```
 ldsc_uni <- import("sumstats_complete_ldsc_univariate.csv") %>% 
   column_to_rownames("trait")
+
+head(ldsc_uni)
+   h2
+A  0.13
+B  0.32
+C  0.06
+D  0.33
+E  0.25
+F  0.25
 ```
 
 #### Step 3.2 - Bind h2 to diagonals (confirm correct ordering of indicator GWAS)
@@ -91,8 +109,8 @@ mat_diff <- mat1 - mat2
 
 ### Step 6 - Visualize
 
-#### Option #1: corrplot (no formatting needed)
-#### Option #2: ggplot2 (convert to tidy [long] format)
+* Option #1: corrplot (no formatting needed)
+* Option #2: ggplot2 (convert to tidy [long] format)
 
 #### Option #2 Example:
 ```
@@ -154,12 +172,27 @@ Files (.csv) needed:
 
 ### Step 1 - Read bivariate LDSC output (full and downsampled (ds)) and merge
 ```
-ldsc_full <- import("ldsc_bivariate_full_external.csv") %>% 
-  select("external_gwas"=p2, "rg_full"=rg, "se_full"=se)
+ldsc_full <- import("ldsc_bivariate_full_external.csv") 
 
+# Take a look at the raw dataframe
+head(ldsc_full)
+   trait1     trait2        rg    se  
+1  latent_var external_var1 0.63  0.17 
+2  latent_var external_var2 0.26  0.1  
+3  latent_var external_var3 0.83  0.18 
+4  latent_var external_var4 0.54  0.17 
+5  latent_var external_var5 0.64  0.01 
+6  latent_var external_var6 0.21  0.13 
+
+# Change variables names and drop latent variable (it should be a constant across all rows)
+ldsc_full <- ldsc_full %>%
+  select(-trait1, "external_gwas"=trait2, "rg_full"=rg, "se_full"=se)
+
+#repeat above steps for correlations with downsampled sumstats
 ldsc_ds <- import("ldsc_bivariate_ds_external.csv") %>% 
-  select("external_gwas"=p2, "rg_ds"=rg, "se_ds"=se)
+  select(-trait1, "external_gwas"=trait2, "rg_ds"=rg, "se_ds"=se)
 
+#merge
 ldsc_both <- full_join(ldsc_full, ldsc_ds, by="external_gwas")
 ```
 
@@ -253,12 +286,27 @@ Files (.csv) needed:
 
 ### Step 1 - Read in full and downsampled phenotype predictions (r2, r2_ub, r2_lb) and merge
 ```
-pheno_full <- import("pheno_pred_full.csv") %>% 
+pheno_full <- import("pheno_pred_full.csv")
+
+# Take a look at the raw dataframe of results of models using full sample sumstats
+head(pheno_full)
+   pheno   r2    se   lb     ub
+1  pheno_1 0.51  0.14 0.236  0.784
+2  pheno_2 0.76  0.07 0.623  0.897
+3  pheno_3 0.35  0.13 0.0952 0.605
+4  pheno_4 0.73  0.08 0.573  0.887
+5  pheno_5 0.46  0.15 0.166  0.754
+6  pheno_6 0.89  0.06 0.772  1.01 
+
+#Rename variables 
+pheno_full <- pheno_full %>%
   select(pheno, "r2_full" = r2, "r2_ub_full" = ub, "r2_lb_full" = lb)
 
+# Repeat for results of models using downsampled sumstats
 pheno_ds <- import("pheno_pred_ds.csv") %>% 
   select(pheno, "r2_ds" = r2, "r2_ub_ds" = ub, "r2_lb_ds" = lb)
 
+# Merge full and downsampled 
 pheno_pred <- full_join(pheno_full, pheno_ds, by = "pheno")
 ```
 
