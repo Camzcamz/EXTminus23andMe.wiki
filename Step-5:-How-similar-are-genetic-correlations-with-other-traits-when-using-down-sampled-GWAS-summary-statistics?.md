@@ -1,4 +1,4 @@
-## Goal:  Examine the genetic correlations using LDSC from genomic SEM (Grotzin) between the summary statistics of the latent factor and the summary statistics of traits of interest. 
+## Goal:  Examine the genetic correlations using LDSC from Genomic SEM (Grotzinger) between the latent factor and the traits of interest. 
 
 ### We provide a [wrapper](https://github.com/Camzcamz/EXTminus23andMe/tree/main/EXT_RG) to estimate the genetic correlation between Externalizing without 23andMe data (EXT minus 23andme) and traits of interest. 
 
@@ -9,11 +9,11 @@ The Genomic SEM codes in this wrapper were slightly modified to skip redundant a
 Please ensure that the following R packages are downloaded: [pbmcapply](https://github.com/kvnkuang/pbmcapply) and [GenomicSEM](https://github.com/GenomicSEM/GenomicSEM)
 
 ### 1) INPUT: munged summary statistics files of traits of your interest
-Example with detailed code available [here](https://github.com/GenomicSEM/GenomicSEM/wiki/3.-Models-without-Individual-SNP-effects#step-1-munge-the-summary-statistics). Note that, for binary traits, Genomic SEM uses genetic covariance and heritability estimates on liability scale. You need to provide population and sample prevalence estimates for this. 
+Example with detailed code available [here](https://github.com/GenomicSEM/GenomicSEM/wiki/3.-Models-without-Individual-SNP-effects#step-1-munge-the-summary-statistics). Note that, for dichotomous traits, Genomic SEM uses genetic covariance and heritability estimates on liability scale. You need to provide population and sample prevalence estimates for this. 
 
-### 2) USE - Two ways: 
+### 2) USE - Two options: 
 
-#### Way 1: Use EXT_RG_MAIN() function (example in EXAMPLE1.R) in an R session
+#### Option 1: Use EXT_RG_MAIN() function (example in EXAMPLE1.R) in an R session
    - The function takes 4 inputs:
        1) file_vec: a vector containing the full path to the munged summary statistics files
        2) trait.name_vec: a vector containing the trait names (of your choice)
@@ -22,7 +22,7 @@ Example with detailed code available [here](https://github.com/GenomicSEM/Genomi
     ## NOTE: Each vector here should have the same order of your traits
        5) cores: number of threads to run the function with multiple traits in parallel. 
 
-#### Way 2: Run "Rscript EXT_RG.R INPUT_FILE" with an INPUT_FILE prepared in advance and the with Rscript command (example in EXAMPLE2.sh) 
+#### Option 2: Run "Rscript EXT_RG.R INPUT_FILE" with an INPUT_FILE prepared in advance and the with Rscript command (example in EXAMPLE2.sh) 
    - Usage:  Rscript EXT_RG.R 1_INPUT 2_OUTPUT_PREFIX 3_NUMBER_OF_THREADS
       - 1_INPUT: delimited text file with
                 # column 1: path to munged sumstat files
