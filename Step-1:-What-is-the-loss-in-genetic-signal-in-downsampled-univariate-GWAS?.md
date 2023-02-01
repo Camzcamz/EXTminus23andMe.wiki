@@ -1,14 +1,14 @@
 Richard K. Linnér prepared the summary statistics as described in the [original paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8484054/) and removed 23andMe data when applicable.
 
-## 1. Report the change in the sample size of the summary statistics with and without restricted data. 
+## 1. Report the change in the sample size of the full and downsampled summary statistics. 
 
-If you are interested in binary traits, make sure you are correctly calculating the N effective (Neff) and the sum of Neff for meta-analyses by visiting this [page](https://github.com/GenomicSEM/GenomicSEM/wiki/2.1-Calculating-Sum-of-Effective-Sample-Size-and-Preparing-GWAS-Summary-Statistics)!
+If you are interested in dichotomous traits, make sure you are correctly calculating the N effective (Neff) and the sum of Neff for meta-analyses by visiting this [page](https://github.com/GenomicSEM/GenomicSEM/wiki/2.1-Calculating-Sum-of-Effective-Sample-Size-and-Preparing-GWAS-Summary-Statistics)!
  
-## 2. Using LD Score regression ([`Bulik et al., 2015`](https://www.nature.com/articles/ng.3211)), compare the following parameters between the summary statistics with and without restricted data removed:
+## 2. Using LD Score regression ([`Bulik et al., 2015`](https://www.nature.com/articles/ng.3211)), compare the following parameters between the full and downsampled summary statistics:
 
 * The genetic signal (mean χ2, genomic inflation factor, LDSC intercept, and attenuation ratio) 
-* The SNP heritability
-* The genetic correlations between indicators
+* The SNP-based heritability
+* The genetic correlations between model indicators (when multiple univariate GWAS are being used as indicators in a multivariate GenomicSEM model)
 
 ### 2.1. Munge each of your summary statistics using terminal
 
@@ -28,7 +28,7 @@ path_to_ldsc/ldsc/munge_sumstats.py   --sumstats path_to_sumstats/ADHD_sumstats.
 
 ### 2.2. Create the bash script
 
-The following script was adapted by Camille M. Williams from Richard K. Linnér.
+The following script was adapted by Camille M. Williams from Richard K. Linnér's script.
 
 Create a bash script to examine the heritability of each indicator and the bivariate correlation of a trait (here, ADHD) and the indicators in your factor model (e.g. Age of First Sex, Number of sexual partners, ...). 
 
@@ -111,7 +111,7 @@ echo
 
 ### 2.3. Run the bash script in your terminal 
 
-Decide on the name_of_your_bash_script. The output will be located in the OUTPUT folder, in a folder the date with the date of the analysis. 
+Decide on the name_of_your_bash_script. The output will be located in the OUTPUT folder, in a folder with the date of the analysis. 
 
 ```
 bash name_of_your_bash_script.sh
