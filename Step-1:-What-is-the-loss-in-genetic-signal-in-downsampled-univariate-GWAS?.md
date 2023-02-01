@@ -111,7 +111,7 @@ echo
 
 ### 2.3. Run the bash script in your terminal 
 
-Decide on the name_of_your_bash_script. The output will be located in the OUTPUT folder, in a folder with the date of the analysis. 
+Decide on the name_of_your_bash_script. The output will be located in the OUTPUT folder, in a subfolder with the date of the analysis (e.g., OUTPUT/rg_2022_05_19). 
 
 ```
 bash name_of_your_bash_script.sh
