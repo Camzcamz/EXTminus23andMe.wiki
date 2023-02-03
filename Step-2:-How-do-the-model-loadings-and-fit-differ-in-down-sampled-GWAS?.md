@@ -1,3 +1,5 @@
+The following section was written by Camille M. Williams.
+
 ## 1. Fit the original factor model structure with down-sampled summary statistics. 
 
 You'll need the LDSC scores calculated in European ancestry individuals from the 1000 Genomes Project (`eur_w_ld_chr`) to run the following script in R. The `eur_w_ld_chr` folder can be downloaded [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). 
