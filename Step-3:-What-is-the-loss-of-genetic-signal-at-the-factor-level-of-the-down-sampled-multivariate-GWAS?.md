@@ -167,15 +167,15 @@ fwrite(A1,"data/GSEM.GWAS.EXTERNALIZING.excl23andMe.csv")
 
 ### 2.1. Munge each of your summary statistics using terminal
 
-First, make sure that you have [`ldsc`](https://github.com/bulik/ldsc) downloaded and the [`w_hm3.snplist`](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v/folder/48313001768) is downloaded in your `data` folder.
+First, make sure that you have downloaded [`ldsc`](https://github.com/bulik/ldsc) and followed the instructions under getting started. Also download [`w_hm3.snplist`](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v/folder/48313001768) in your `data` folder.
 
-Activate the conda environment with LDSC’s dependencies
+Activate the conda environment with LDSC’s dependencies.
 
 ```
 conda activate ldsc
 ```
 
-Munge statistics of your multivariate GWAS with full and down-sampled data after replacing your `path_to_ldsc`, `path_to_sumstats`, `path_to_munged_output`, and `path_to_hm3`. As an example, we used the EXT summary statistics without restricted data, which we save in a `munged_gwas` folder.
+Munge statistics of each of your indicators after replacing your `path_to_ldsc`, `path_to_sumstats`, `path_to_munged_output`, and `path_to_hm3`. As an example, we used the ADHD summary statistics, which we save in a `munged_gwas` folder.
 
 ```
 path_to_ldsc/ldsc/munge_sumstats.py   --sumstats path_to_sumstats/GSEM.GWAS.EXTERNALIZING.excl23andMe.csv   --out path_to_munged_output/munged_gwas/GSEM.GWAS.EXTERNALIZING.excl23andME.sumstats.gz   --chunksize 500000   --merge-alleles path_to_hm3/w_hm3.snplist
