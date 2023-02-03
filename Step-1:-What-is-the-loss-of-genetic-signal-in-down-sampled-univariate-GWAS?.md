@@ -1,4 +1,5 @@
 Richard Karlsson Linnér prepared the summary statistics as described in the [original paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8484054/) and removed 23andMe data when applicable.
+The following section was written by Camille M. Williams.
 
 ## 1. Report the change in the (effective) sample size of the full and down-sampled summary statistics. 
 
