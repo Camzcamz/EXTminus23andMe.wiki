@@ -1,3 +1,5 @@
+The following section was written by Camille M. Williams.
+
 ## 1. Calculate the SNP effects associated with the latent factor
 
 The code in this section is written in R. Please make sure you have the latest versions of the packages installed. 
