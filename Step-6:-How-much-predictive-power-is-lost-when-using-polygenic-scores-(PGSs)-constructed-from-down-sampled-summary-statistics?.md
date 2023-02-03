@@ -8,6 +8,10 @@ This [wrapper](https://github.com/Camzcamz/EXTminus23andMe/upload/main/PRSCs) ru
 
 Please ensure you have the following dependencies: [plink 1.9](https://www.cog-genomics.org/plink/) and python packages ([scipy](https://scipy.org/install/), [h5py](https://docs.h5py.org/en/latest/build.html)). The plink must be in the path: see "UNIX/Linux notes" in https://zzz.bwh.harvard.edu/plink/download.shtml or you must set the path to the plink file.
 
+`
+conda activate PRSCs
+`
+
 ### Required inputs
 1. plink files (.bed, .bim, .fam) of your prediction sample 
 2. EUR LD reference file provided by the PRS-CS authors. To download EUR LD reference files in terminal:
