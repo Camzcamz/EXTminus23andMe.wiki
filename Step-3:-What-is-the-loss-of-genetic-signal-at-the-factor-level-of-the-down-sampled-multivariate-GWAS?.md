@@ -1,4 +1,4 @@
-The following section was written by Camille M. Williams.
+The following section was written by Camille M. Williams unless otherwise indicated.
 
 ## 1. Calculate the SNP effects associated with the latent factor
 
@@ -253,6 +253,8 @@ mean(Genomic_SEM_output$ChiSQ)
 ```
 
 ## 4. Estimate the change in power using down-sampled data. 
+This section was written by Hyeokmoon Kweon.
+
 You can use the function below to compute the statistical power for the genome-wide significance level (5e-8). 
 ```
 power_gw <- function(N, R2){
