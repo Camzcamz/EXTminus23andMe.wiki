@@ -1,3 +1,5 @@
+The following section was written by Hyeokmoon Kweon.
+
 ## Goal:  Examine the genetic correlations using LDSC from Genomic SEM (Grotzinger) between the latent factor and the traits of interest. 
 
 ### We provide a [wrapper](https://github.com/Camzcamz/EXTminus23andMe/tree/main/EXT_RG) to estimate the genetic correlation between Externalizing without 23andMe data (EXT minus 23andme) and traits of interest. 
