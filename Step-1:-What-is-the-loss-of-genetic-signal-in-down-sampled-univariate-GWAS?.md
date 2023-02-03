@@ -52,11 +52,11 @@ mkdir -p /PATH/OUTPUT/h2_${date_var}
 
 cd /PATH/munged_gwas/
 file_list="CLEANED.A_ADHD_PGC_2017_no_OR.sumstats.gz.sumstats.gz \
-EXTERNALIZING_MA_General_Risk_Tolerance_2019_10_03.sumstats.gz.sumstats.gz \
-EXTERNALIZING_MA_General_Risk_Tolerance_2019_10_03.sumstats.gz.sumstats.gz \
-EXTERNALIZING_MA_General_Risk_Tolerance_2019_10_03.sumstats.gz.sumstats.gz \
-EXTERNALIZING_MA_General_Risk_Tolerance_2019_10_03.sumstats.gz.sumstats.gz \
-EXTERNALIZING_MA_General_Risk_Tolerance_2019_10_03.sumstats.gz.sumstats.gz \
+EXTERNALIZING_MA_EVER_CANNABIS_STRINGER+UKB_2022_03_03.sumstats.gz.sumstats.gz \
+EXTERNALIZING_MA_SMOKE_EVER.GSCAN+UKB.2022_03_03.sumstats.gz.sumstats.gz \
+CLEANED.UKB_G_NUM_SEX_PARTNERS.sumstats.gz.sumstats.gz \
+CLEANED.UKB_A_AGE_FIRST_SEX.sumstats.gz.sumstats.gz \
+EXTERNALIZING_MA_Problematic_drinking_2019_08_29.sumstats.gz.sumstats.gz \
 EXTERNALIZING_MA_General_Risk_Tolerance_2019_10_03.sumstats.gz.sumstats.gz"
 
 cd PATH
