@@ -30,7 +30,7 @@ path_to_ldsc/ldsc/munge_sumstats.py   --sumstats path_to_sumstats/ADHD_sumstats.
 
 The following script was adapted by Camille M. Williams from Richard Karlsson Linnér's script.
 
-Create a bash script to examine the heritability of each indicator phenotype and the bivariate correlation of a trait (here, ADHD) and the indicator phenotypes in your factor model (e.g. age of first sex, number of sexual partners, ...). 
+Create a bash script to examine the heritability and bivariate correlation of each indicator phenotype to be included in your factor model (e.g. age of first sex, number of sexual partners, ...). 
 
 Replace PATH with the `path` of your folder with the `data`, `gwas_munged`, and `OUTPUT` folders. Make sure you have the (`eur_w_ld_chr`) folder in `your` folder, which can be downloaded [here](https://utexas.app.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v). 
 
