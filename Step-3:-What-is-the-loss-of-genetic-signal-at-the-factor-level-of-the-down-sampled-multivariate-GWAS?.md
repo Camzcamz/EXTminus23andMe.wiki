@@ -183,7 +183,7 @@ path_to_ldsc/ldsc/munge_sumstats.py   --sumstats path_to_sumstats/GSEM.GWAS.EXTE
 
 ### 2.2. Create the bash script
 
-The following script was adapted by Camille M. Williams from Richard K. Linnér.
+The following script was adapted by Camille M. Williams from Richard Karlsson Linnér.
 
 Create a bash script to estimate the heritability of each indicator and the bivariate correlation between the latent factor(s) that emerge from models with full and down-sampled summary statistics (e.g., EXT and EXTminus23andMe)
 
