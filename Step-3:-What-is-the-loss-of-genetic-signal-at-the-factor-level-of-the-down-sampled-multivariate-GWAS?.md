@@ -193,14 +193,9 @@ Input the `path_to_ldsc`.
 
 ```
 #!/bin/bash
-#SBATCH -t 1:00:00  ## wall clock time
-#SBATCH -N 1 -c1  ## Number of nodes
-#SBATCH -p staging
 
-echo
 echo "Script executed:"
 date
-echo
 
 date_var=$(date  +"%Y_%m_%d")
 mkdir -p /PATH/OUTPUT/rg_${date_var} 
@@ -217,9 +212,7 @@ cd PATH
 for file in ${file_list}
 do(
 
-module load 2019
-
-## ESTIMATE bivariate rG of ADHD with the indicators in the factor model ##
+## ESTIMATE the bivariate rG of between the factor from GSEM with restricted data and the factor from GSEM without restricted data ##
 python /path_to_ldsc/ldsc/ldsc.py \
 --rg /PATH/gwas_munged/${file},\
 /PATH/gwas_munged/EXTERNALIZING_WITH_23ANDME.sumstats.gz.sumstats.gz,\
@@ -233,13 +226,10 @@ done
 wait
 
 #==============================================================================#
-echo
 echo "Script finished:"
-echo
 date
-echo
 #==============================================================================#
-# END OF SCRIPT ##
+# END OF SCRIPT 
 #==============================================================================#
 ````
 
