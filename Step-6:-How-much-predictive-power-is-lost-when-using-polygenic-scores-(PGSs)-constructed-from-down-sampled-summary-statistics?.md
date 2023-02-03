@@ -1,3 +1,4 @@
+The following section was written by Holly Poore unless otherwise indicated. The wrapper was written by Hyeokmoon Kweon.
 
 ## 1. You'll first need to calculate polygenic scores (PGSs) for the latent factor(s) from the model with down-sampled data. 
 
