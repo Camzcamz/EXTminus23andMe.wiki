@@ -3,7 +3,7 @@
 
 ***  
 
-This script provides example code for the data visualizations used in the article (DOI:), specifically Figures 1, 3 and 4. These examples are based on hypothetical datafiles containing output from LDSC and results from polygenic prediction models. These examples demonstrate the process of data wrangling and visualization approaches used in the article. The examples are meant to provide insight into how the original visualizations were made in the hopes that anyone hoping to produce similar visualizations would have a head start on the process. As such, specific stylistic choices are almost entirely omitted; only the fundamentals of what is needed to reproduce the figures is covered below. 
+This script (written by Peter Tanksley) provides example code for the data visualizations used in the article (DOI:), specifically Figures 1, 3 and 4. These examples are based on hypothetical datafiles containing output from LDSC and results from polygenic prediction models. These examples demonstrate the process of data wrangling and visualization approaches used in the article. The examples are meant to provide insight into how the original visualizations were made in the hopes that anyone hoping to produce similar visualizations would have a head start on the process. As such, specific stylistic choices are almost entirely omitted; only the fundamentals of what is needed to reproduce the figures is covered below. 
 
 We (the authors) invite you to adapt the examples below for your own specific needs, making stylistic choices as you see fit.
 
