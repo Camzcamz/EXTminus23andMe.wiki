@@ -271,9 +271,10 @@ which gives 0.981.
 
 ## 5. Examine the concordance of the Genomic SEM GWAS coefficients and Z-statistics for subsets of SNPs between the original and reduced summary statistics.
 
+### 1. Create an outliers column for the down-sampled summary statistics 
+
 First, prepare the summary statistics by making sure the alleles of the summary statistics are aligned. Then generate the absolute beta and Z values for each set of summary statistics. 
 
-### 1. Estimate Outliers in the down-sampled summary statistics 
 Note that concordance.data.1Emin5, corresponds to the original summary statistics with SNPs at a p-value threshold <= 1E-5. The concordance.data.sig corresponds to the SNPs of the down-sampled summary statistics that were associated as lead SNPs following the FUMA analyses. The BETA.A1. variables correspond to the beta column of the sampled (BETA.A1.EXT.min23andMe) and original (BETA.A1.EXT.1.0) summary statistics. 
 
 ```
@@ -295,10 +296,7 @@ concordance.data.sig[ , ("outlier95pCI") := 0]
 concordance.data.sig[ BETA.A1.EXT.min23andMe > BETA.A1.EXT.1.0 + 1.96 * SE.EXT.1.0 | BETA.A1.EXT.min23andMe < BETA.A1.EXT.1.0 - 1.96 * SE.EXT.1.0, ("outlier95pCI") := 1]
 table(concordance.data.sig$outlier95pCI)
 
-#==============================================================================#
-# WRITE OUTLIER COLUMN FOR MERGE WITH THE DISSEMINATED SUMMARY STATISTICS
-#==============================================================================#
-
+######## WRITE OUTLIER COLUMN FOR MERGE WITH THE DISSEMINATED SUMMARY STATISTICS ############
 concordance.data[ , ("outlier95pCI") := "No"]
 concordance.data[ BETA.A1.EXT.min23andMe > BETA.A1.EXT.1.0 + 1.96 * SE.EXT.1.0 | BETA.A1.EXT.min23andMe < BETA.A1.EXT.1.0 - 1.96 * SE.EXT.1.0, ("outlier95pCI") := "Yes"]
 
@@ -315,4 +313,20 @@ fwrite(x = EXT1.0min23andMe[, .(SNP, BETAoutlier95pCI)], file = "EXT1.0min23andM
 
 ```
 
-In panels a and c there are a total of 21 (out of 842) and 2,202 (out of 130,176) outliers for which the GWAS coefficient fell outside the 95% confidence interval of the full-data estimate. 
+### 2. Test the significance of the concordance between the SNPs of the down-sampled and original GWAS 
+
+```
+## FIND POWER OF BINOMIAL TEST
+power.out <- round(binom.power(p.alt = 0.95, p = 0.99, n = 1:1000, alternative = "less"), digits = 2)
+min(which(power.out == 0.8))
+
+## TEST OF SIGN CONCORDANCE
+concordance.data.1Emin5$sign_con <- ifelse(concordance.data.1Emin5$BETA.A1.EXT.1.0 * concordance.data.1Emin5$BETA.A1.EXT.min23andMe >= 0, 1, 0)
+table(concordance.data.1Emin5$sign_con)
+
+concordance.data.sig$sign_con <- ifelse(concordance.data.sig$BETA.A1.EXT.1.0 * concordance.data.sig$BETA.A1.EXT.min23andMe >= 0, 1, 0)
+all(concordance.data.sig$sign_con == 1)
+table(concordance.data.sig$sign_con)
+
+binom.test(x = sum(concordance.data.sig$sign_con), n = nrow(concordance.data.sig), p = 0.99, alternative = "less")$p.value
+```
