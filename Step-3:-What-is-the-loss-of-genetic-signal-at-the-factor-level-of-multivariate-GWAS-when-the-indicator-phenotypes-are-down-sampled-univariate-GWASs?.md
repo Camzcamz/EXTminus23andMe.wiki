@@ -278,9 +278,9 @@ Concordance is examined using a binomial test, regression analyses, and scatter 
 
 To detect outliers, we suggest evaluating whether the down-sampled GWAS coefficients fall outside the 95% confidence intervals of their full-data counterparts. If outliers are detected, then we recommend adding an extra indicator column to the down-sampled summary statistics to allow its users to filter out SNPs with deviating down-sampled GWAS coefficients.
 
-First, prepare the summary statistics by making sure the alleles of the summary statistics are aligned. Make sure that down-sample GWAS are restricted to SNPs available in the original version.
+First, prepare the summary statistics by making sure the alleles of the summary statistics are aligned. Make sure that down-sample GWAS are restricted to SNPs available in the original summary statistics.
 
-Note that concordance.data.1Emin5, corresponds to the original summary statistics with SNPs at a p-value threshold <= 1E-5. The concordance.data.sig corresponds to the lead SNPs from the original summary statistics. The BETA.A1. variables correspond to the beta column of the sampled (BETA.A1.EXT.min23andMe) and original (BETA.A1.EXT.1.0) summary statistics.
+Note that concordance.data.1Emin5, corresponds to a dataset with both the original and downsampled summary statistics but only includes SNPs that had a p-value threshold <= 1E-5 in the original GWAS. The concordance.data.sig corresponds to a dataset with both the original and downsampled summary statistics but only includes SNPs that are lead SNPs in the original summary statistics according to the FUMA analyses. The BETA.A1. variables correspond to the beta column of the sampled (BETA.A1.EXT.min23andMe) and original (BETA.A1.EXT.1.0) summary statistics.
 
 ```
 ## GEN PROPORTIONAL DEVIATIONS (FOR BETA DIFF FROM ZERO)
