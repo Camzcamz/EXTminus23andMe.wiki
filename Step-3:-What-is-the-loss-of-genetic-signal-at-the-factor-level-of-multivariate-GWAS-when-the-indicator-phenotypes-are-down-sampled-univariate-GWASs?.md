@@ -268,3 +268,282 @@ For example, to compute the power for the sample size = 1492085 and $R^2$ = 0.00
 power_gw(1492085, 0.000038)
 ```
 which gives 0.981.
+
+
+## 5. Examine the concordance of the Genomic SEM GWAS coefficients and Z-statistics for subsets of SNPs between the original and reduced summary statistics.
+
+Concordance is examined using a binomial test, regression analyses, and scatter plots. We are interested in evaluating the concordance of SNPs associated with our trait of interest, here EXT. Therefore, we decided to examine the concordance of SNPs that either had a p-value threshold <= 1E-5 or were lead SNPs in the original GWAS.
+
+### 1. Detect outliers for scatter plots: down-sampled SNPs for which the GWAS coefficient fell outside the 95% confidence interval of the full-data estimate
+
+To detect outliers, we suggest evaluating whether the down-sampled GWAS coefficients fall outside the 95% confidence intervals of their full-data counterparts. If outliers are detected, then we recommend adding an extra indicator column to the down-sampled summary statistics to allow its users to filter out SNPs with deviating down-sampled GWAS coefficients.
+
+First, prepare the summary statistics by making sure the alleles of the summary statistics are aligned. Make sure that down-sample GWAS are restricted to SNPs available in the original version.
+
+Note that concordance.data.1Emin5, corresponds to the original summary statistics with SNPs at a p-value threshold <= 1E-5. The concordance.data.sig corresponds to the lead SNPs from the original summary statistics. The BETA.A1. variables correspond to the beta column of the sampled (BETA.A1.EXT.min23andMe) and original (BETA.A1.EXT.1.0) summary statistics.
+
+```
+## GEN PROPORTIONAL DEVIATIONS (FOR BETA DIFF FROM ZERO)
+concordance.data.1Emin5[BETA.A1.EXT.1.0 != 0, ("prop.abs.dev") := round(((BETA.A1.EXT.min23andMe - BETA.A1.EXT.1.0) / BETA.A1.EXT.1.0), digits = 3) ]
+
+concordance.data.sig[BETA.A1.EXT.1.0 != 0, ("prop.abs.dev") := round(((BETA.A1.EXT.min23andMe - BETA.A1.EXT.1.0) / BETA.A1.EXT.1.0), digits = 3) ]
+
+## CHECK HIST CENTERED ON ZERO AND FOR OUTLIERS
+hist(concordance.data.sig$prop.abs.dev)
+
+## FIND OUTLIERS from SNPs in original GWAS (P < 1Emin5)
+concordance.data.1Emin5[ , ("outlier95pCI") := 0]
+concordance.data.1Emin5[ BETA.A1.EXT.min23andMe > BETA.A1.EXT.1.0 + 1.96 * SE.EXT.1.0 | BETA.A1.EXT.min23andMe < BETA.A1.EXT.1.0 - 1.96 * SE.EXT.1.0, ("outlier95pCI") := 1]
+table(concordance.data.1Emin5$outlier95pCI)
+
+## FIND OUTLIERS from SNPs in restricted GWAS (LEAD SNPS)
+concordance.data.sig[ , ("outlier95pCI") := 0]
+concordance.data.sig[ BETA.A1.EXT.min23andMe > BETA.A1.EXT.1.0 + 1.96 * SE.EXT.1.0 | BETA.A1.EXT.min23andMe < BETA.A1.EXT.1.0 - 1.96 * SE.EXT.1.0, ("outlier95pCI") := 1]
+table(concordance.data.sig$outlier95pCI)
+
+######## WRITE OUTLIER COLUMN FOR MERGE WITH THE DISSEMINATED SUMMARY STATISTICS ############
+concordance.data[ , ("outlier95pCI") := "No"]
+concordance.data[ BETA.A1.EXT.min23andMe > BETA.A1.EXT.1.0 + 1.96 * SE.EXT.1.0 | BETA.A1.EXT.min23andMe < BETA.A1.EXT.1.0 - 1.96 * SE.EXT.1.0, ("outlier95pCI") := "Yes"]
+
+## MERGE with down-sampled summary statistics output from genomic SEM (i.e., all SNPs, not just lead SNPs)
+EXT1.0min23andMe <- merge(EXT1.0min23andMe, concordance.data[, .(SNP, outlier95pCI)], by = "SNP", all.x = T, all.y = F, sort = F)
+
+## check outliers in original GWAS that are not in the down-sampled GWAS
+EXT1.0min23andMe[ is.na(outlier95pCI) , ("outlier95pCI") := "NotInEXT1.0" ]
+EXT1.0min23andMe$BETAoutlier95pCI <- EXT1.0min23andMe$outlier95pCI
+table(EXT1.0min23andMe$BETAoutlier95pCI)
+
+## save
+fwrite(x = EXT1.0min23andMe[, .(SNP, BETAoutlier95pCI)], file = "EXT1.0min23andMe.rsID.outlier.txt.gz", append = F, quote = F, sep = "\t", compress = "gzip")
+
+```
+
+### 2. Test the significance of the concordance between the SNPs of the down-sampled and original GWAS
+
+Sign concordance can be evaluated by reporting the proportion of SNPs that have concordant direction of effect or by performing a binomial test. The binomial test requires an assumed null hypothesis of the true probability of success, which we set to 99% to make the test sensitive enough to detect minor deviations from near-perfect concordance (100% is too sensitive as a single discordant observation will reject the null). Power calculations show that 150 independent SNPs provide >80% power to reject this null even if the true, imperfect concordance is as high as 95%.
+
+```
+## FIND POWER OF BINOMIAL TEST
+power.out <- round(binom.power(p.alt = 0.95, p = 0.99, n = 1:1000, alternative = "less"), digits = 2)
+min(which(power.out == 0.8))
+
+## TEST OF SIGN CONCORDANCE
+concordance.data.1Emin5$sign_con <- ifelse(concordance.data.1Emin5$BETA.A1.EXT.1.0 * concordance.data.1Emin5$BETA.A1.EXT.min23andMe >= 0, 1, 0)
+table(concordance.data.1Emin5$sign_con)
+
+concordance.data.sig$sign_con <- ifelse(concordance.data.sig$BETA.A1.EXT.1.0 * concordance.data.sig$BETA.A1.EXT.min23andMe >= 0, 1, 0)
+all(concordance.data.sig$sign_con == 1)
+table(concordance.data.sig$sign_con)
+
+binom.test(x = sum(concordance.data.sig$sign_con), n = nrow(concordance.data.sig), p = 0.99, alternative = "less")$p.value
+```
+
+### 3. Regression Analyses
+The regression analysis of the down-sampled coefficients on the full-data coefficients should investigate whether (a) the intercept is zero, (b) whether the regression coefficient is unity (i.e., diagonal line), and (c) whether the adjusted coefficient of determination (adj. R2) is high.
+
+```
+## Figure S4a regression estimates
+lm.out <- lm_robust(formula = as.formula("abs.BETA.A1.EXT.min23andMe ~ abs.BETA.A1.EXT.1.0"), data = concordance.data.sig)
+summary(lm.out)
+sig.intercept <- coefficients(lm.out)[1]
+sig.beta <- coefficients(lm.out)[2]
+sig.r2 <- summary(lm.out)$adj.r.squared
+```
+
+```
+## Figure S4c regression estimates
+lm.out <- lm_robust(formula = as.formula("abs.BETA.A1.EXT.min23andMe ~ abs.BETA.A1.EXT.1.0"), data = concordance.data.1Emin5)
+summary(lm.out)
+intercept.1Emin5 <- coefficients(lm.out)[1]
+beta.1Emin5 <- coefficients(lm.out)[2]
+sig.r2.1Emin5 <- summary(lm.out)$adj.r.squared
+```
+
+### 4. Scatter Plots
+
+#### 4.1. PLOT BETA P < 1E-5 EXT1.0 (Figure S4c)
+```
+jpeg(filename = "Scatter_abs_betas.EXTvsEXT.min23andMe.PvalE1min5EXT.smallcex.jpg", width = 6, height = 5, units = "in", res = 300)
+par(las = 1)
+plot(x = concordance.data.1Emin5[outlier95pCI == 1, (abs.BETA.A1.EXT.1.0)],
+     y = concordance.data.1Emin5[outlier95pCI == 1, (abs.BETA.A1.EXT.min23andMe)],
+     ylim = c(0, 0.05),
+     xlim = c(0, 0.05),
+     pch = 21,
+     cex = 0.75,
+     lwd = 0.3,
+     type = "p",
+     xaxs = "i", yaxs = "i",
+     xlab = "", ylab = "",
+     axes = T,
+     bg = "deeppink",
+     col = "deeppink3",
+     bty = "n")
+
+par(new = T)
+plot(x = concordance.data.1Emin5[outlier95pCI == 0, (abs.BETA.A1.EXT.1.0)],
+     y = concordance.data.1Emin5[outlier95pCI == 0, (abs.BETA.A1.EXT.min23andMe)],
+     ylim = c(0, 0.05),
+     xlim = c(0, 0.05),
+     pch = 21,
+     cex = 0.75,
+     lwd = 0.3,
+     type = "p",
+     xaxs = "i", yaxs = "i",
+     xlab = "", ylab = "",
+     axes = T,
+     bg = "skyblue1",
+     col = "royalblue1",
+     bty = "n")
+
+## PLOT TITLES AND LABELS
+title(main = paste0("Scatter plot of Genomic SEM GWAS coefficients \n (for all ", nrow(concordance.data.1Emin5), " SNPs with P<1E-5 in EXT1.0)"),
+      xlab = "|Beta| on EXT",
+      ylab = "|Beta| on EXT-minus-23andMe")
+
+## ADD FITTED LINE
+abline(a = sig.intercept, b = sig.beta, lty = 2)
+
+## ADD DIAGONAL LINE AS REFERENCE
+abline(a = 0, b = 1, lty = 1)
+
+legend_text <- c(paste0("Intercept = ", round(intercept.1Emin5, digits = 3)),
+                 paste0("Coefficient = ", round(beta.1Emin5, digits = 3)),
+                 paste0("Adj. R-squared = ", round(sig.r2.1Emin5, digits = 3)),
+                 "Outlier (>1.96 × SE)")
+
+legend(x = "bottomright", bty = "y", legend = legend_text, adj = c(0), pch = rev(c(21, NA,NA,NA)), pt.bg = "deeppink", col = "deeppink3")
+
+## CLOSE GRAPHICS DEVICE ##
+dev.off()
+```
+
+#### 4.2. PLOT BETA Lead SNPs (Figure S4a)
+```
+jpeg(filename = "Scatter_abs_betas.EXTvsEXT.min23andMe.leadSNPsEXT.smallcex.jpg", width = 6, height = 5, units = "in", res = 300)
+
+par(las = 1)
+
+plot(x = concordance.data.sig[outlier95pCI == 1, (abs.BETA.A1.EXT.1.0)],
+     y = concordance.data.sig[outlier95pCI == 1, (abs.BETA.A1.EXT.min23andMe)],
+     ylim = c(0, 0.05),
+     xlim = c(0, 0.05),
+     pch = 21,
+     cex = 0.75,
+     lwd = 0.3,
+     type = "p",
+     xaxs = "i", yaxs = "i",
+     xlab = "", ylab = "",
+     axes = T,
+     bg = "deeppink",
+     col = "deeppink3",
+     bty = "n")
+
+par(new = T)
+plot(x = concordance.data.sig[outlier95pCI == 0, (abs.BETA.A1.EXT.1.0)],
+     y = concordance.data.sig[outlier95pCI == 0, (abs.BETA.A1.EXT.min23andMe)],
+     ylim = c(0, 0.05),
+     xlim = c(0, 0.05),
+     pch = 21,
+     cex = 0.75,
+     lwd = 0.3,
+     type = "p",
+     xaxs = "i", yaxs = "i",
+     xlab = "", ylab = "",
+     axes = T,
+     bg = "skyblue1",
+     col = "royalblue1",
+     bty = "n")
+
+## PLOT TITLES AND LABELS
+title(main = "Scatter plot of Genomic SEM GWAS coefficients \n (for the lead SNPs in EXT1.0)",
+      xlab = "|Beta| on EXT",
+      ylab = "|Beta| on EXT-minus-23andMe")
+
+## ADD FITTED LINE
+abline(a = sig.intercept, b = sig.beta, lty = 2)
+
+## ADD DIAGONAL LINE AS REFERENCE
+abline(a = 0, b = 1, lty = 1)
+
+legend_text <- c(paste0("Intercept = ", round(sig.intercept, digits = 3)),
+                 paste0("Coefficient = ", round(sig.beta, digits = 3)),
+                 paste0("Adj. R-squared = ", round(sig.r2, digits = 3)),
+                 "Outlier (>1.96 × SE)")
+
+legend(x = "bottomright", bty = "y", legend = legend_text, adj = c(0), pch = rev(c(21, NA,NA,NA)), pt.bg = "deeppink", col = "deeppink3")
+
+## CLOSE GRAPHICS DEVICE ##
+dev.off()
+
+```
+
+#### 4.3. Example PLOT Z SNPs P < 1E-5 EXT1.0  (Figure S4d)
+```
+jpeg(filename = "Scatter_abs_Zs.EXTvsEXT.min23andMe.PvalE1min5EXT.smallcex.jpg", width = 6, height = 5, units = "in", res = 300)
+
+par(las = 1)
+
+plot(abs(concordance.data.1Emin5$Z.EXT.1.0),
+     abs(concordance.data.1Emin5$Z.EXT.min23andMe),
+     ylim = c(0, 20),
+     xlim = c(0, 20),
+     pch = 21,
+     cex = 0.75,
+     lwd = 0.3,
+     type = "p",
+     xaxs = "i", yaxs = "i",
+     xlab = "", ylab = "",
+     axes = T,
+     bg = "chartreuse",
+     col = "forestgreen",
+     bty = "n")
+
+
+## PLOT TITLES AND LABELS
+title(main = paste0("Scatter plot of Genomic SEM GWAS Z-statistics \n (for all ", nrow(concordance.data.1Emin5), " SNPs with P<1E-5 in EXT1.0)"),
+      xlab = "|Z| on EXT",
+      ylab = "|Z| on EXT-minus-23andMe")
+
+## ADD DIAGONAL LINE AS REFERENCE
+abline(a = 0, b = 1, lty = 1)
+
+## CLOSE GRAPHICS DEVICE ##
+dev.off()
+
+```
+
+#### 4.4.  PLOT Z Lead SNPs (Figure S4b)
+```
+jpeg(filename = "Scatter_abs_Zs.EXTvsEXT.min23andMe.leadSNPsEXT.smallcex.jpg", width = 6, height = 5, units = "in", res = 300)
+
+par(las = 1)
+
+plot(x = abs(concordance.data.sig$Z.EXT.1.0),
+     y = abs(concordance.data.sig$Z.EXT.min23andMe),
+     ylim = c(0, 20),
+     xlim = c(0, 20),
+     pch = 21,
+     cex = 0.75,
+     lwd = 0.3,
+     type = "p",
+     xaxs = "i", yaxs = "i",
+     xlab = "", ylab = "",
+     axes = T,
+     bg = "chartreuse",
+     col = "forestgreen",
+     bty = "n")
+
+
+## PLOT TITLES AND LABELS
+title(main = "Scatter plot of Genomic SEM GWAS Z-statistics \n (for the lead SNPs in EXT1.0)",
+      xlab = "|Z| on EXT",
+      ylab = "|Z| on EXT-minus-23andMe")
+
+## ADD DIAGONAL LINE AS REFERENCE
+abline(a = 0, b = 1, lty = 1)
+
+## CLOSE GRAPHICS DEVICE ##
+dev.off()
+```
+
