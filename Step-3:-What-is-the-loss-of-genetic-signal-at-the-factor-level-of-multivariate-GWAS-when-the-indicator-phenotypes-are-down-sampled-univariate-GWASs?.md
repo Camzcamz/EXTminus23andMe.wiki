@@ -268,3 +268,51 @@ For example, to compute the power for the sample size = 1492085 and $R^2$ = 0.00
 power_gw(1492085, 0.000038)
 ```
 which gives 0.981.
+
+## 5. Examine the concordance of the Genomic SEM GWAS coefficients and Z-statistics for subsets of SNPs between the original and reduced summary statistics.
+
+First, prepare the summary statistics by making sure the alleles of the summary statistics are aligned. Then generate the absolute beta and Z values for each set of summary statistics. 
+
+### 1. Estimate Outliers in the down-sampled summary statistics 
+Note that concordance.data.1Emin5, corresponds to the original summary statistics with SNPs at a p-value threshold <= 1E-5. The concordance.data.sig corresponds to the SNPs of the down-sampled summary statistics that were associated as lead SNPs following the FUMA analyses. The BETA.A1. variables correspond to the beta column of the sampled (BETA.A1.EXT.min23andMe) and original (BETA.A1.EXT.1.0) summary statistics. 
+
+```
+## GEN PROPORTIONAL DEVIATIONS (FOR BETA DIFF FROM ZERO)
+concordance.data.1Emin5[BETA.A1.EXT.1.0 != 0, ("prop.abs.dev") := round(((BETA.A1.EXT.min23andMe - BETA.A1.EXT.1.0) / BETA.A1.EXT.1.0), digits = 3) ]
+
+concordance.data.sig[BETA.A1.EXT.1.0 != 0, ("prop.abs.dev") := round(((BETA.A1.EXT.min23andMe - BETA.A1.EXT.1.0) / BETA.A1.EXT.1.0), digits = 3) ]
+
+## CHECK HIST CENTERED ON ZERO AND FOR OUTLIERS
+hist(concordance.data.sig$prop.abs.dev)
+
+## FIND OUTLIERS from SNPs in original GWAS (P < 1Emin5)
+concordance.data.1Emin5[ , ("outlier95pCI") := 0]
+concordance.data.1Emin5[ BETA.A1.EXT.min23andMe > BETA.A1.EXT.1.0 + 1.96 * SE.EXT.1.0 | BETA.A1.EXT.min23andMe < BETA.A1.EXT.1.0 - 1.96 * SE.EXT.1.0, ("outlier95pCI") := 1]
+table(concordance.data.1Emin5$outlier95pCI)
+
+## FIND OUTLIERS from SNPs in restricted GWAS (LEAD SNPS)
+concordance.data.sig[ , ("outlier95pCI") := 0]
+concordance.data.sig[ BETA.A1.EXT.min23andMe > BETA.A1.EXT.1.0 + 1.96 * SE.EXT.1.0 | BETA.A1.EXT.min23andMe < BETA.A1.EXT.1.0 - 1.96 * SE.EXT.1.0, ("outlier95pCI") := 1]
+table(concordance.data.sig$outlier95pCI)
+
+#==============================================================================#
+# WRITE OUTLIER COLUMN FOR MERGE WITH THE DISSEMINATED SUMMARY STATISTICS
+#==============================================================================#
+
+concordance.data[ , ("outlier95pCI") := "No"]
+concordance.data[ BETA.A1.EXT.min23andMe > BETA.A1.EXT.1.0 + 1.96 * SE.EXT.1.0 | BETA.A1.EXT.min23andMe < BETA.A1.EXT.1.0 - 1.96 * SE.EXT.1.0, ("outlier95pCI") := "Yes"]
+
+## MERGE with down-sampled summary statistics output from genomic SEM (i.e., all SNPs, not just lead SNPs)
+EXT1.0min23andMe <- merge(EXT1.0min23andMe, concordance.data[, .(SNP, outlier95pCI)], by = "SNP", all.x = T, all.y = F, sort = F)
+
+## check outliers in original GWAS that are not in the down-sampled GWAS 
+EXT1.0min23andMe[ is.na(outlier95pCI) , ("outlier95pCI") := "NotInEXT1.0" ]
+EXT1.0min23andMe$BETAoutlier95pCI <- EXT1.0min23andMe$outlier95pCI
+table(EXT1.0min23andMe$BETAoutlier95pCI)
+
+## save 
+fwrite(x = EXT1.0min23andMe[, .(SNP, BETAoutlier95pCI)], file = "EXT1.0min23andMe.rsID.outlier.txt.gz", append = F, quote = F, sep = "\t", compress = "gzip")
+
+```
+
+In panels a and c there are a total of 21 (out of 842) and 2,202 (out of 130,176) outliers for which the GWAS coefficient fell outside the 95% confidence interval of the full-data estimate. 
