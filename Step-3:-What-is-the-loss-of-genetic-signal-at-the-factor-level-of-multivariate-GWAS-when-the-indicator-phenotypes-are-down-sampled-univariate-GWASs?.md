@@ -270,7 +270,7 @@ power_gw(1492085, 0.000038)
 which gives 0.981.
 
 
-## 5. Examine the concordance of the Genomic SEM GWAS coefficients and Z-statistics for subsets of SNPs between the original and reduced summary statistics.
+## 5.1. Examine the concordance of the Genomic SEM GWAS coefficients and Z-statistics for subsets of SNPs between the original and reduced summary statistics.
 
 Concordance is examined using a binomial test, regression analyses, and scatter plots. We are interested in evaluating the concordance of SNPs associated with our trait of interest, here EXT. Therefore, we decided to examine the concordance of SNPs that either had a p-value threshold <= 1E-5 or were lead SNPs in the original GWAS.
 
@@ -318,7 +318,7 @@ fwrite(x = EXT1.0min23andMe[, .(SNP, BETAoutlier95pCI)], file = "EXT1.0min23andM
 
 ```
 
-### 2. Test the significance of the concordance between the SNPs of the down-sampled and original GWAS
+### 5.2. Test the significance of the concordance between the SNPs of the down-sampled and original GWAS
 
 Sign concordance can be evaluated by reporting the proportion of SNPs that have concordant direction of effect or by performing a binomial test. The binomial test requires an assumed null hypothesis of the true probability of success, which we set to 99% to make the test sensitive enough to detect minor deviations from near-perfect concordance (100% is too sensitive as a single discordant observation will reject the null). Power calculations show that 150 independent SNPs provide >80% power to reject this null even if the true, imperfect concordance is as high as 95%.
 
@@ -338,7 +338,7 @@ table(concordance.data.sig$sign_con)
 binom.test(x = sum(concordance.data.sig$sign_con), n = nrow(concordance.data.sig), p = 0.99, alternative = "less")$p.value
 ```
 
-### 3. Regression Analyses
+### 5.3. Regression Analyses
 The regression analysis of the down-sampled coefficients on the full-data coefficients should investigate whether (a) the intercept is zero, (b) whether the regression coefficient is unity (i.e., diagonal line), and (c) whether the adjusted coefficient of determination (adj. R2) is high.
 
 ```
@@ -359,9 +359,9 @@ beta.1Emin5 <- coefficients(lm.out)[2]
 sig.r2.1Emin5 <- summary(lm.out)$adj.r.squared
 ```
 
-### 4. Scatter Plots
+### 5.4. Scatter Plots
 
-#### 4.1. PLOT BETA P < 1E-5 EXT1.0 (Figure S4c)
+#### 5.4.1. PLOT BETA P < 1E-5 EXT1.0 (Figure S4c)
 ```
 jpeg(filename = "Scatter_abs_betas.EXTvsEXT.min23andMe.PvalE1min5EXT.smallcex.jpg", width = 6, height = 5, units = "in", res = 300)
 par(las = 1)
@@ -418,7 +418,7 @@ legend(x = "bottomright", bty = "y", legend = legend_text, adj = c(0), pch = rev
 dev.off()
 ```
 
-#### 4.2. PLOT BETA Lead SNPs (Figure S4a)
+#### 5.4.2. PLOT BETA Lead SNPs (Figure S4a)
 ```
 jpeg(filename = "Scatter_abs_betas.EXTvsEXT.min23andMe.leadSNPsEXT.smallcex.jpg", width = 6, height = 5, units = "in", res = 300)
 
@@ -478,7 +478,7 @@ dev.off()
 
 ```
 
-#### 4.3. Example PLOT Z SNPs P < 1E-5 EXT1.0  (Figure S4d)
+#### 5.4.3. Example PLOT Z SNPs P < 1E-5 EXT1.0  (Figure S4d)
 ```
 jpeg(filename = "Scatter_abs_Zs.EXTvsEXT.min23andMe.PvalE1min5EXT.smallcex.jpg", width = 6, height = 5, units = "in", res = 300)
 
@@ -513,7 +513,7 @@ dev.off()
 
 ```
 
-#### 4.4.  PLOT Z Lead SNPs (Figure S4b)
+#### 5.4.4.  PLOT Z Lead SNPs (Figure S4b)
 ```
 jpeg(filename = "Scatter_abs_Zs.EXTvsEXT.min23andMe.leadSNPsEXT.smallcex.jpg", width = 6, height = 5, units = "in", res = 300)
 
